@@ -35,3 +35,9 @@ WhatsApp verwendet einen `wa.me`-Link mit vorbereiteter Nachricht. Es werden kei
 ## Veröffentlichung
 
 Die Dateien können unverändert auf einem statischen Webserver bereitgestellt werden. HTTPS verwenden. Ein Git-Push veröffentlicht die Website nicht automatisch. Private GitHub-Repositories und öffentliches Webhosting sind getrennte Dinge.
+
+### Gehostete Vorschau mit Sites
+
+Die bestehende Sites-Zuordnung steht in `.openai/hosting.json`. Diese Projekt-ID bei weiteren Veröffentlichungen wiederverwenden. Die Vorschau ist zunächst nur für den Eigentümer freigegeben.
+
+`node build.mjs` kopiert ausschließlich Website-Dateien in das ignorierte Verzeichnis `dist/`. Das Sites-Veröffentlichungsverfahren synchronisiert den Git-Stand, verpackt `dist/` und veröffentlicht die gespeicherte Version. Das GitHub-Remote `origin` bleibt bestehen und erhält weiterhin alle Änderungen.
