@@ -109,7 +109,14 @@ async function clearGeneratedDirectory(directory) {
   }
   try {
     await inspectOutputDirectory(directory);
-    await rm(directory, { recursive: true });
+    if (samePath(directory, join(projectRoot, '.preview', 'site'))) {
+      // A running Windows preview can hold individual files open. Keep the verified
+      // directory and overwrite the explicit allowlist below. preview.mjs has the
+      // same allowlist, so stale files can never be requested through the server.
+      return;
+    } else {
+      await rm(directory, { recursive: true });
+    }
   } catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 await clearGeneratedDirectory(outputDirectory);
@@ -125,7 +132,7 @@ console.log(`Prepared ${publicFiles.length} public files in ${outputDirectory}.`
 if (previewOnly) {
   // An old upload bundle may still contain superseded contacts. Do not leave it available.
   await clearGeneratedDirectory(join(projectRoot, 'dist'));
-  console.log('Local review only. Removed any stale generated dist bundle; release remains blocked.');
+  console.log('Local review only. Refreshed allowlisted preview files and removed any stale dist bundle.');
 }
 console.log(resumeUrl ? 'Approved resume PDF included.' : 'No resume PDF configured. No download is advertised.');
 console.log(siteConfig.emailVerified ? 'Contact enabled after owner verification.' : 'Email contact is pending verification and not enabled.');

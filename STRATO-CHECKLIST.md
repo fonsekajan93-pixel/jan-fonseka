@@ -6,7 +6,7 @@ Stand: **10.10.2026, 00:42 Uhr Europe/Berlin** (09.10.2026, 22:42 UTC). Diese in
 
 | Prüfpunkt | Festgestellter Stand | Aussagegrenze / nächster Schritt |
 | --- | --- | --- |
-| Kontaktalias | Der Eigentümer bestätigt `kontakt@jan-fonseka.de` als Alias eines bestehenden Firmenpostfachs. | Empfang und Versand mit genau dieser Absenderadresse sind damit noch nicht getestet. Die nichtöffentliche Zieladresse gehört nicht in Website oder Dokumentation. |
+| Kontaktalias | Der Eigentümer bestätigt `kontakt@jan-fonseka.de` als eingerichteten und funktionsfähigen Alias. | Die nichtöffentliche Zieladresse gehört nicht in Website oder Dokumentation. |
 | MX | `jan-fonseka.de → smtpin.rzone.de`, Priorität `5`. | Belegt Mailrouting, nicht die Existenz oder Erreichbarkeit eines einzelnen Alias. |
 | SPF | Bei der TXT-Abfrage für `jan-fonseka.de` wurde kein TXT-/SPF-Record geliefert; die Antwort enthielt nur den SOA-Verweis. Auch bei direkter Abfrage des autoritativen Servers `shades20.rzone.de`. | Kein SPF am abgefragten Domainnamen nachgewiesen. Daraus folgt nicht automatisch, dass DMARC scheitert: passend ausgerichtetes DKIM kann genügen. Tatsächlichen Versandweg prüfen. |
 | DMARC | `_dmarc.jan-fonseka.de`: `v=DMARC1;p=reject;` | Eine strenge Richtlinie ist veröffentlicht. Erfolgreiche Authentifizierung und Domain-Übereinstimmung beim Aliasversand sind noch offen. |
@@ -16,7 +16,7 @@ Stand: **10.10.2026, 00:42 Uhr Europe/Berlin** (09.10.2026, 22:42 UTC). Diese in
 | HTTP-Weiterleitung | `http://jan-fonseka.de/` antwortete `200`, nicht mit einer HTTPS-Weiterleitung. | HTTPS-Zwang war bei dieser Abfrage nicht aktiv. |
 | HTTP-Sicherheitsheader | Die Antwort meldete `Server: Apache`; CSP, X-Content-Type-Options, Referrer-Policy, X-Frame-Options und Permissions-Policy fehlten in dieser HEAD-Antwort. | Gilt für diese Antwort, nicht als Nachweis über alle Pfade oder den noch nicht erreichbaren HTTPS-Dienst. |
 | `.htaccess` | Konfiguration lokal vorbereitet, noch nicht auf dem STRATO-Zielserver getestet. | Die benötigten Module und Rechte sowie echte Antwortheader müssen vor Aktivierung geprüft werden. Ein einfacher Python-/Node-Vorschauserver wertet `.htaccess` nicht aus. |
-| Spamfilter, Catch-all, Clientverschlüsselung, Kontoschutz | Ohne Kundenkonto bzw. tatsächliche Mailprogramme nicht überprüfbar. | Eigentümer muss Einstellungen kontrollieren und Testempfang/-antwort bestätigen. |
+| Spamfilter, Catch-all, Clientverschlüsselung, Kontoschutz | Ohne Kundenkonto bzw. tatsächliche Mailprogramme nicht überprüfbar. | Einstellungen im Kundenkonto weiterhin kontrollieren. |
 
 Die DNS-Beobachtungen stammen aus `Resolve-DnsName` für MX, TXT, A, AAAA und `_dmarc` sowie aus den ergänzenden autoritativen MX-/TXT-Abfragen. Es wurden keine DKIM-Selektoren geraten und keine SMTP-Empfängerabfragen oder Portscans durchgeführt.
 
@@ -50,7 +50,7 @@ STRATO dokumentiert `.htaccess`, Fehlerseiten, Verzeichnisoptionen und das Setze
 
 ## Tests vor Freigabe
 
-- [ ] Alias-Testempfang und Antwortversand bestätigt; sichtbarer Absender korrekt, externe Authentifizierungsprüfung einschließlich DMARC erfolgreich.
+- [x] Eigentümer bestätigt funktionierenden Alias-Empfang und -Versand. Eine separate Headerprüfung von DKIM-/DMARC-Alignment bleibt als technische Härtung sinnvoll.
 - [ ] Anbieterangaben und rechtliche Freigabepunkte der Website vollständig geklärt; keine private Telefonnummer, keine ungeprüften personenbezogenen Dokumente im Uploadpaket.
 - [ ] `.htaccess` mit Apache und den vorgesehenen Modulen getestet. Wenn kein Apache-Test möglich ist, bleibt dies ausdrücklich offen; eine Browserprüfung am einfachen Vorschauserver ersetzt den Test nicht.
 - [ ] Auf dem tatsächlichen STRATO-Ziel nach gesonderter Upload-Freigabe alle Seiten mit HTTP 200 laden; CSS/Modul-JavaScript/Schrift korrekt; Browserkonsole ohne CSP-Verletzungen; E-Mail-Kopieren funktioniert unter HTTPS.

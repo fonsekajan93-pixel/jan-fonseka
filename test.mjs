@@ -33,6 +33,12 @@ for (const date of ['2027-01-11','2027-02-12','2027-03-22','2027-07-27']) assert
 if (!siteConfig.emailVerified) {
   for (const html of Object.values(documents)) assert.doesNotMatch(html,/href="mailto:/);
   assert.match(documents['index.html'],/data-contact-status/);
+} else {
+  assert.doesNotMatch(documents['index.html'],/data-contact-status|E-Mail-Kontakt wird vorbereitet/);
+  for (const legalPage of ['impressum.html','datenschutz.html']) {
+    assert.match(documents[legalPage],new RegExp(`href="mailto:${siteConfig.email.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"`));
+    assert.doesNotMatch(documents[legalPage],/data-legal-blocker|Arbeitsfassung|Freigabeblocker/);
+  }
 }
 const styles = await readFile(join(root,'styles.css'),'utf8');
 assert.doesNotMatch(styles,/@import|url\(["']?https?:/);

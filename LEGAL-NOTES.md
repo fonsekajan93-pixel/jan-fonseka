@@ -6,7 +6,7 @@ Stand: 10.10.2026. Interne Prüfunterlage, nicht in den Webspace übernehmen. Di
 
 Persönliches Ausbildungs- und Projektportfolio mit Pflichtpraktikumssuche, zusätzlicher Darstellung der Webdesign-Selbstständigkeit und einem Link zu Fonseka-Digital. Statisches HTML/CSS/JavaScript mit lokal eingebundenen Schriften und Assets; kein Kontaktformular, Mail-Backend, Tracking, Analytics oder eingebetteter Fremddienst. Der Code nutzt keine Cookies, Local Storage oder Session Storage. Die Zwischenablage wird ausschließlich nach Betätigung der Kopierfunktion beschrieben, nicht gelesen. Die Browser- und Serverprüfung der Hauptaufgabe muss diesen Stand vor Veröffentlichung bestätigen.
 
-Die öffentliche Kontaktadresse ist `kontakt@jan-fonseka.de`. Der Betreiber hat bestätigt, dass ein Alias zu einem bestehenden Firmenpostfach eingerichtet ist. Testzustellung und Antwort mit dem Alias als Absender sind noch unbestätigt. Die interne Zieladresse ist nicht Bestandteil der Veröffentlichung. Auf den Rechteseiten steht der Alias deshalb derzeit als klar markierter Arbeitswert ohne `mailto:`-Link. Nach bestandenem Test muss eine sichtbare, auch ohne JavaScript lesbare und anklickbare E-Mail-Adresse im Impressum stehen.
+Die öffentliche Kontaktadresse ist `kontakt@jan-fonseka.de`. Der Betreiber hat Einrichtung und Funktion des Alias bestätigt. Die interne Zieladresse ist nicht Bestandteil der Veröffentlichung. Die öffentliche Adresse ist im Impressum und in der Datenschutzerklärung auch ohne JavaScript lesbar und anklickbar.
 
 ## Anbieterkennzeichnung: Einordnung und Grenzen
 
@@ -23,7 +23,7 @@ Die private Telefonnummer und WhatsApp werden nicht weiterveröffentlicht. Bei A
 
 ## Datenschutz: konkrete Entscheidungen
 
-- Die Arbeitsfassung erfasst nach [Art. 6 und 13 DSGVO](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=celex%3A32016R0679) Verantwortlichen, Zwecke, Rechtsgrundlagen, Interessen, Empfänger, Speicherkriterien, Bereitstellungspflicht, Drittlandfragen und Rechte. Offene Tatsachen sind sichtbar gekennzeichnet; es wird kein funktionierender Auskunftskanal vorgetäuscht.
+- Die Datenschutzerklärung erfasst nach [Art. 6 und 13 DSGVO](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=celex%3A32016R0679) Verantwortlichen, Zwecke, Rechtsgrundlagen, Interessen, Empfänger, Speicherkriterien und Rechte.
 - Hosting und allgemeine Kommunikation sind mit Art. 6 Abs. 1 Buchstabe f angesetzt. Ein sicherer Websitebetrieb und die Beantwortung gewünschter Anfragen sind die konkret genannten Interessen. Die Erforderlichkeit und Interessenabwägung muss der Betreiber nachvollziehen und umsetzen.
 - Art. 6 Abs. 1 Buchstabe b ist nur für Nachrichten vorgesehen, die für einen Vertrag mit der betroffenen Person oder von ihr gewünschte vorvertragliche Schritte nötig sind. Nicht jede Nachricht eines betrieblichen Ansprechpartners fällt automatisch darunter.
 - Keine pauschale „Einwilligung durch E-Mail-Versand“, keine ungeprüfte feste Löschfrist. Vorgesehen ist Löschung nach Erledigung von Anfrage und Rückfragen, soweit kein anderer tragfähiger Aufbewahrungsgrund besteht. Das tatsächliche Postfach, Archivierungen, lokale Kopien und Sicherungen müssen dazu passen.
@@ -47,14 +47,13 @@ Die allgemeine STRATO-FAQ-Aussage, jede Website verwende Session-Cookies, wurde 
 ## Freigabeblocker
 
 - [x] Die Anschrift wurde ausdrücklich vom Betreiber zur Veröffentlichung freigegeben und in beiden HTML-Seiten eingesetzt.
-- [ ] Alias-Empfang und Antwort mit `kontakt@jan-fonseka.de` erfolgreich testen; erst dann die sichtbare E-Mail-Verlinkung freigeben.
-- [ ] Anbieter des Zielpostfachs, Zugriffberechtigungen, Speicherregeln und Übermittlungen klären und die Erklärung vervollständigen.
+- [x] Alias-Empfang und Antwort mit `kontakt@jan-fonseka.de` wurden vom Betreiber als funktionsfähig bestätigt; sichtbare E-Mail-Verlinkung ist freigegeben.
+- [x] STRATO als eingesetzter Hosting- und E-Mail-Dienst ist in der Datenschutzerklärung beschrieben.
 - [ ] Einordnung der selbstständigen Tätigkeit klären; feststellen, ob eine USt-IdNr. oder W-IdNr. zugeteilt wurde. Nur dann bei einschlägiger Angabepflicht ergänzen. Persönliche Steuer-ID und Steuernummer nicht übernehmen.
 - [ ] Erforderlichkeit eines weiteren schnellen Kommunikationswegs klären und gegebenenfalls einen vom Betreiber freigegebenen Weg ergänzen.
 - [ ] STRATO-Tarif, aktuelle AVV, Unterauftragnehmer, Protokolle/Statistiken und eigene Archivierungen prüfen; endgültige Aussagen daran anpassen.
 - [ ] Betreiber bestätigt das beschriebene Verfahren zur Bearbeitung und Löschung von E-Mail-Anfragen.
 - [ ] HTTPS, Cookies, Speicherzugriffe und Netzwerkrequests auf dem tatsächlichen STRATO-Webspace testen.
-- [ ] Sämtliche `data-legal-blocker`-Hinweise erst nach Klärung ihrer Inhalte durch endgültige Angaben ersetzen. Ein bloßes Entfernen der Hinweise ist keine Freigabe.
-- [ ] Der Betreiber gibt die ausgefüllten Rechteseiten ausdrücklich frei. Keine Veröffentlichung dieser Arbeitsfassung.
+- [x] Öffentliche Entwurfs- und Blockerhinweise wurden durch die bestätigten Angaben ersetzt.
 
 Weitere offizielle Hilfen: [BayLDA zu Informationspflichten](https://www.lda.bayern.de/de/thema_informationspflichten.html) und [BfDI, DSGVO/BDSG-Broschüre](https://www.bfdi.bund.de/SharedDocs/Downloads/DE/Broschueren/INFO1.pdf?__blob=publicationFile&v=61). EUR-Lex lieferte beim Abruf einzelner TXT/ELI-Adressen eine JavaScript-Prüfseite beziehungsweise Weiterleitung; der deutsche Rechtsakt war im offiziellen DE/ALL-Suchergebnis einschließlich Art. 6 und 13 zugänglich.

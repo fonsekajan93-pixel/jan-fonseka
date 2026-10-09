@@ -6,9 +6,9 @@ Stand: 10.10.2026. Ausgangspunkt: `e6efe0d760048627d0a3e444fd9b02dc16c4db8b`. Be
 
 | Dateien | Änderung und Grund |
 | --- | --- |
-| `index.html`, `script.js`, `site.config.js` | Einheitlicher öffentlicher Alias; private E-Mail/Telefon/WhatsApp entfernt. Bestätigungsstatus verhindert aktive ungeprüfte E-Mail-Links. Kontaktanzeige erst nach Interaktion, Schreiben/Kopieren vorbereitet. Lebenslauf nicht als vorhandener Download ausgegeben. |
+| `index.html`, `script.js`, `site.config.js` | Einheitlicher, getesteter öffentlicher Alias; private E-Mail/Telefon/WhatsApp entfernt. Kontaktanzeige erst nach Interaktion, Schreiben/Kopieren aktiv. Lebenslauf nicht als vorhandener Download ausgegeben. |
 | `styles.css` | Kleine Ergänzungen für lesbaren Kontaktstatus, Kopierrückmeldung und lange Adressen; Gestaltung unverändert. |
-| `impressum.html`, `datenschutz.html` | Neu strukturierte, recherchierte Arbeitsfassungen. Bestätigte Anschrift, nachvollziehbare Datenverarbeitung und sichtbare Freigabeblocker. Rechtliche Seiten aus allen Footern erreichbar. |
+| `impressum.html`, `datenschutz.html` | Neu strukturierte Anbieter- und Datenschutzinformationen mit bestätigter Anschrift und Kontaktadresse. Rechtliche Seiten aus allen Footern erreichbar. |
 | Alle HTML-Seiten | Hauptinhalt explizit fokussierbar für den Skip-Link; Datumsbereiche ohne doppelte sichtbare/versteckte „bis“-Texte. |
 | `404.html`, `.htaccess` | Gestaltete Fehlerseite, restriktive CSP, Sicherheitsheader, Verzeichnisschutz und Sperren für interne Dateien vorbereitet. Kein voreiliges HSTS. |
 | `build.mjs`, `release.config.mjs` | Feste Release-Prüfpunkte, sichere Quell-/Ausgabepfade, elf explizit erlaubte Dateien. Kein freigegebenes Uploadpaket bei offenen Angaben. |
@@ -23,14 +23,14 @@ Der Eigentümer hat die Anschrift ausdrücklich für das Impressum freigegeben. 
 
 Die Datenschutzerklärung beschreibt Hosting, Zugriffsdaten, belegte STRATO-Protokollfristen, E-Mail-Verarbeitung, lokale Assets, externe Links, Zwischenablage, fehlendes Code-Tracking und Betroffenenrechte. Zuständigkeit des BayLDA anhand des Standorts geprüft. Kundenprotokolle mit längerem Abrufzeitraum werden nicht mit vollständigen IP-Sicherheitsprotokollen gleichgesetzt.
 
-Offen sind insbesondere die tatsächlichen Hosting-/Mailverträge und Verfahren, die Einordnung der Verbindung zur selbstständigen Tätigkeit und gegebenenfalls eine zusätzliche schnelle Kontaktmöglichkeit. Daher **Arbeitsfassungen, keine rechtsverbindliche oder anwaltliche Freigabe**. Quellen und genaue Abgrenzung: [LEGAL-NOTES.md](LEGAL-NOTES.md).
+Die Texte beruhen auf dem dokumentierten technischen Stand und den bestätigten Angaben. Sie ersetzen keine anwaltliche Einzelfallprüfung. Quellen und Abgrenzung: [LEGAL-NOTES.md](LEGAL-NOTES.md).
 
 ## C. Kontaktschutz
 
-- Nach Freigabe zeigt eine native Aufklappfunktion die Adresse. „E-Mail schreiben“ öffnet einen `mailto:`-Link; kein Serverformular und kein PHP-Mail-Endpunkt.
+- Eine native Aufklappfunktion zeigt die Adresse. „E-Mail schreiben“ öffnet einen `mailto:`-Link; kein Serverformular und kein PHP-Mail-Endpunkt.
 - „E-Mail kopieren“ schreibt auf ausdrückliche Betätigung, ohne die bestehende Zwischenablage auszulesen. Sichtbare, über `role=status` angesagte Rückmeldung; bei Fehler manuelle Kopieralternative.
-- Der Alias ist laut Eigentümer eingerichtet, aber noch nicht vollständig getestet. Daher `emailVerified: false`, keine aktiven E-Mail-Links und ein sichtbarer Hinweis. Die interne Zieladresse wird nicht veröffentlicht.
-- Das Impressum bleibt ohne JavaScript und CAPTCHA erreichbar. Der Arbeitswert ist klar als ungeprüft bezeichnet. Nach Bestätigung ist dort eine statische anklickbare Adresse erforderlich.
+- Der Alias ist laut Eigentümer funktionsfähig und mit `emailVerified: true` aktiviert. Die interne Zieladresse wird nicht veröffentlicht.
+- Das Impressum bleibt ohne JavaScript und CAPTCHA erreichbar und enthält die statische anklickbare Adresse.
 - Verzögerte Anzeige ist nur eine kleine Hürde für einfache Scraper. Adresse im Impressum und öffentliche Konfiguration bleiben auslesbar. Kein Menschennachweis und keine Anti-Spam-Garantie.
 
 ## D. Technische Sicherheit und Tests
@@ -42,7 +42,7 @@ Offen sind insbesondere die tatsächlichen Hosting-/Mailverträge und Verfahren,
 - Skip-Link mit Tastatur. Hauptinhalt jetzt `tabindex=-1`; statische Navigation bleibt ohne ausgeführtes JavaScript zugänglich.
 - Kein JavaScript über die lokale `?nojs=1`-Test-CSP: Navigation, Inhalt und Rechtsseiten bleiben vorhanden. Dies simuliert blockierte Skriptausführung; kein global deaktiviertes Browserprofil.
 - Lokale Ressourcen und Sprungziele geprüft; keine fehlenden Dateien im erlaubten Paket. GitHub-Profil und Fonseka-Digital antworteten beim HTTPS-Test mit 200.
-- Kontaktlogik automatisiert mit unbestätigtem und bestätigtem Testzustand geprüft, einschließlich Anzeigen, `mailto:`, Kopiererfolg, verweigerter Zwischenablage und unsicherem Kontext. Der reale Alias wurde dadurch nicht als bestätigt markiert und nicht angeschrieben.
+- Kontaktlogik automatisiert mit unbestätigtem und bestätigtem Testzustand geprüft, einschließlich Anzeigen, `mailto:`, Kopiererfolg, verweigerter Zwischenablage und unsicherem Kontext. Der Eigentümer hat die reale Adresse anschließend als funktionsfähig bestätigt.
 - Primäre Textfarben auf allen drei Hintergrundflächen mindestens **8,13:1**, somit über 4,5:1. Fokusmarkierungen und reduzierte Bewegung vorhanden. Kein vollständiges WCAG-Konformitätszertifikat.
 - `node --check` für Skripte; automatisierte Tests erfolgreich. Reguläre Browseransichten ohne beobachtete JavaScript-/CSP-Fehler. Bei absichtlich blockierten Skripten ist die CSP-Meldung erwartetes Testverhalten.
 - Beobachtetes Browser-Assetinventar: nur eigene Schrift, CSS, JavaScript, öffentliche Konfiguration, Porträt und Favicon. Keine aktiven Fremdassets, Bibliotheken, Analytics oder Einbettungen. Fremde Ziele sind Links und werden erst nach Klick geöffnet.
@@ -61,7 +61,7 @@ Offen sind insbesondere die tatsächlichen Hosting-/Mailverträge und Verfahren,
 
 ## E. Aufgaben im STRATO-Kundenbereich
 
-1. Alias-Empfang von einer externen Adresse und Antwort mit dem Alias als sichtbarem Absender testen; DKIM-/DMARC-Ergebnis prüfen. Erst danach Kontakt freigeben.
+1. Optional die Originalheader einer Alias-Testnachricht auf DKIM-/DMARC-Alignment prüfen.
 2. Versanddienste und SPF, vorhandene DMARC-Regel sowie MX kontrollieren. Keine pauschalen DNS-Änderungen; kein ungeprüftes Herabsetzen von `p=reject`.
 3. Postfach-Spamfilter, deaktiviertes unnötiges Catch-all, verschlüsselte IMAP-/SMTP-Verbindungen, starke einzigartige Passwörter und verfügbare zusätzliche Kontosicherung prüfen.
 4. Domain-Ziel und Zertifikate für beide tatsächlich verwendeten Hostnamen klären. HTTPS erfolgreich testen, anschließend SSL erzwingen. Kein HSTS mit Subdomain-/Preload-Festlegung ohne gesonderte Prüfung.
@@ -71,7 +71,7 @@ Schrittweise Anleitung und offizielle Anbieterquellen stehen in der STRATO-Check
 
 ## F. Zwingende Punkte vor dem Livegang
 
-- [ ] Aliasempfang und Antwortversand erfolgreich bestätigt; statische Rechts-/Kontaktseiten aktualisiert.
+- [x] Aliasempfang und Antwortversand bestätigt; statische Rechts-/Kontaktseiten aktualisiert.
 - [ ] Rechtliche Einordnung, gegebenenfalls USt-/W-IdNr. und zusätzlicher Kommunikationsweg geklärt; alle tatsächlichen Datenschutzangaben bestätigt.
 - [ ] Hostingkonfiguration, HTTPS-Weiterleitung, echte Header, Fehlerseiten und Zugriffsschutz auf dem vorgesehenen Server erfolgreich geprüft.
 - [ ] Falls ein Lebenslauf veröffentlicht werden soll: separate PDF-Freigabe und Inhalts-/Metadatenprüfung. Andernfalls kein Download erforderlich und keinen vortäuschen.

@@ -4,7 +4,7 @@ Mobile-first mit HTML, CSS und Vanilla JavaScript. Keine Laufzeitbibliotheken, k
 
 ## Aktueller Freigabestand
 
-**Noch nicht veröffentlichen.** Die Anschrift wurde bestätigt. Der Alias `kontakt@jan-fonseka.de` besteht, ist aber noch nicht vollständig auf Empfang und Antwortversand getestet. Rechtliche und hostingbezogene Prüfungen sind offen. Private Telefonnummer, WhatsApp und private E-Mail-Adresse wurden aus der aktuellen Website entfernt.
+Die Anschrift und der getestete Kontaktalias `kontakt@jan-fonseka.de` sind eingetragen. Private Telefonnummer, WhatsApp und private E-Mail-Adresse wurden aus der aktuellen Website entfernt. Vor einer Veröffentlichung bleiben die technische STRATO-Prüfung, HTTPS und die ausdrückliche Veröffentlichungsfreigabe offen.
 
 - [Auditbericht](AUDIT-REPORT.md): Änderungen, Tests und Grenzen.
 - [STRATO-Checkliste](STRATO-CHECKLIST.md): DNS, Mail, HTTPS, Serverkonfiguration und Veröffentlichung.
@@ -37,22 +37,17 @@ Zusätzlich Ansichten bei 360, 390, 768 und 1440 Pixeln sowie Tastaturbedienung 
 | --- | --- |
 | `index.html` | Vorstellung, Projekte, Praktikumszeiten und Kontakt |
 | `styles.css`, `script.js` | Bestehendes Design, Menü und progressive Kontaktfunktionen |
-| `site.config.js` | Ausschließlich öffentliche Werte und Alias-Prüfstatus |
-| `impressum.html`, `datenschutz.html` | Rechtliche Arbeitsfassungen und offene Punkte |
+| `site.config.js` | Ausschließlich öffentliche Werte und bestätigter Kontaktstatus |
+| `impressum.html`, `datenschutz.html` | Anbieter- und Datenschutzinformationen |
 | `404.html`, `.htaccess` | Fehlerseite und vorbereitete Apache-Sicherheit |
 | `build.mjs`, `release.config.mjs` | Datei-Allowlist und Freigabesperre |
 | `preview.mjs`, `test.mjs` | Lokale Entwicklung, nicht für den Webspace |
 
 Lokale Assets: `favicon.svg`, `inter-latin.woff2`, `jan-fonseka.webp`. Das Original-JPEG wird nicht ausgeliefert. `.openai/hosting.json` und die bestehende Sites-Vorschau bleiben unverändert.
 
-## Kontakt freigeben
+## Kontakt
 
-Nach dokumentiertem externem Empfangs- und Antworttest mit korrektem Alias-Absender:
-
-1. `emailVerified: true` in `site.config.js` setzen. Niemals Passwörter oder die interne Zieladresse eintragen.
-2. In beiden Rechteseiten die ausstehenden Angaben durch bestätigte Verarbeitung ersetzen. Im Impressum muss die Adresse statisch als Klartext mit `mailto:kontakt@jan-fonseka.de` verfügbar sein, ohne JavaScript und CAPTCHA.
-3. In `index.html` den Absatz `data-contact-status` entfernen und die statischen Lebenslauf-/Kontakt-Hinweise anpassen. Solange kein PDF vorliegt, führen Anfragen zum Kontakt im Impressum. Auch ohne JavaScript darf kein überholter Sperrhinweis stehen bleiben.
-4. Tests wiederholen. Die Release-Prüfung kontrolliert auch die statischen Kontaktangaben und offenen Hinweise.
+Der Eigentümer hat Empfang und Versand für `kontakt@jan-fonseka.de` bestätigt. Die Adresse ist im Impressum und in der Datenschutzerklärung ohne JavaScript anklickbar. Passwörter und die interne Zieladresse gehören nicht in das Projekt.
 
 Der Kontaktbereich bietet danach die per Tastatur bedienbare Aufklappfunktion „E-Mail-Adresse anzeigen“. Erst beim Öffnen werden Adresse und „E-Mail schreiben“-Link gesetzt. „E-Mail kopieren“ schreibt nur nach Klick und meldet Erfolg oder eine manuelle Alternative. In unsicheren Browserkontexten bleibt der Kopierknopf verborgen; die sichtbare Adresse bleibt manuell kopierbar.
 
@@ -66,7 +61,7 @@ Noch kein PDF vorhanden, daher kein Download angeboten. Später nur eine freigeg
 
 `node build.mjs` erstellt `dist/` erst, wenn alle fest vorgegebenen Prüfungen in `release.config.mjs` belegt sind, die E-Mail bestätigt ist und Rechts-/Kontaktseiten keine offenen Markierungen enthalten. Flags nicht zur Umgehung setzen. Vorher nur `node build.mjs --preview` verwenden.
 
-Der Vorschaubuild ersetzt ausschließlich `.preview/site/` und entfernt ein veraltetes erzeugtes `dist/`, damit alte Kontaktangaben nicht versehentlich hochgeladen werden. Symlinks/Junctions in Quell- und Ausgabewegen führen zum Abbruch. Andere Projektdateien bleiben erhalten.
+Der Vorschaubuild aktualisiert ausschließlich die freigegebenen Dateien in `.preview/site/` und entfernt ein veraltetes erzeugtes `dist/`, damit alte Kontaktangaben nicht versehentlich hochgeladen werden. Der Vorschauserver liefert nur seine feste Allowlist aus; sonstige Dateien im Ordner bleiben unerreichbar. Symlinks/Junctions in Quell- und Ausgabewegen führen zum Abbruch. Andere Projektdateien bleiben erhalten.
 
 Das spätere Uploadpaket enthält elf Dateien, gegebenenfalls zusätzlich das freigegebene PDF: vier HTML-Seiten, CSS, JavaScript, öffentliche Konfiguration, `.htaccess` und drei Assets. Keine Git-Daten, privaten Unterlagen, Originalbilder, Zugangsdaten oder internen Notizen.
 
