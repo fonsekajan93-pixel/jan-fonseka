@@ -1,12 +1,9 @@
-'use strict';
-
-// Once the application is available, set its relative path or HTTPS URL here.
-// Example: 'assets/bewerbung-jan-fonseka.pdf'. Leave empty for email requests.
-const applicationUrl = '';
+import { siteConfig } from './site.config.js';
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const desktop = window.matchMedia('(min-width: 900px)');
+const desktop = window.matchMedia('(min-width: 1000px)');
+
 if (menuButton && navigation) {
   const setMenu = (open) => {
     navigation.hidden = !open;
@@ -19,7 +16,15 @@ if (menuButton && navigation) {
   };
   menuButton.addEventListener('click', () => setMenu(navigation.hidden));
   navigation.addEventListener('click', (event) => {
-    if (event.target.closest('a') && !desktop.matches) setMenu(false);
+    const link = event.target.closest('a');
+    if (!link || desktop.matches) return;
+    setMenu(false);
+    // Keep keyboard focus on the destination when a mobile menu link disappears.
+    const destination = document.getElementById(link.hash.slice(1));
+    if (destination) {
+      destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+    }
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !desktop.matches && !navigation.hidden) {
@@ -31,40 +36,36 @@ if (menuButton && navigation) {
   syncMenu();
 }
 
-const codeSamples = {
-  html: '<!-- Eine Website. Meine Handschrift. -->\n<main id="inhalt">\n  <h1>JAN FONSEKA.</h1>\n  <p>Mensch. Ideen. Code.</p>\n</main>',
-  css: '/* Erst das Smartphone. Dann mehr Raum. */\n.hero-grid {\n  display: grid;\n  gap: 42px;\n}\n@media (min-width: 600px) {\n  .hero-grid {\n    grid-template-columns: 1.05fr .95fr;\n  }\n}',
-  js: '// Ein kleines Detail, das aktuell bleibt.\nconst year = new Date().getFullYear();\n\ndocument\n  .querySelectorAll("[data-year]")\n  .forEach((element) => {\n    element.textContent = year;\n  });'
-};
-const tabs = [...document.querySelectorAll('[data-language]')];
-const panel = document.querySelector('#code-panel');
-if (tabs.length && panel) {
-  document.querySelector('.code-tabs').hidden = false;
-  panel.setAttribute('role', 'tabpanel');
-  const selectTab = (tab) => {
-    tabs.forEach((item) => {
-      item.setAttribute('aria-selected', String(item === tab));
-      item.tabIndex = item === tab ? 0 : -1;
-    });
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.querySelector('code').textContent = codeSamples[tab.dataset.language];
-  };
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', (event) => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tabs.length - 1;
-      if (next !== undefined) {
-        event.preventDefault();
-        tabs[next].focus();
-        selectTab(tabs[next]);
-      }
-    });
+// HTML contains working email fallbacks, including when JavaScript is disabled.
+const emailHref = `mailto:${siteConfig.email}`;
+document.querySelectorAll('[data-email]').forEach((link) => {
+  link.href = link.dataset.emailSubject
+    ? `${emailHref}?subject=${encodeURIComponent(link.dataset.emailSubject)}`
+    : emailHref;
+  if (link.classList.contains('contact-email')) {
+    link.firstChild.textContent = `${siteConfig.email} `;
+  }
+});
+document.querySelectorAll('[data-github]').forEach((link) => {
+  link.href = siteConfig.githubUrl;
+});
+document.querySelectorAll('[data-whatsapp]').forEach((link) => {
+  if (siteConfig.whatsappNumber) link.href = `https://wa.me/${siteConfig.whatsappNumber}`;
+  else link.hidden = true;
+});
+document.querySelectorAll('[data-resume]').forEach((link) => {
+  if (siteConfig.resumeUrl) {
+    link.href = siteConfig.resumeUrl;
+    link.firstChild.textContent = `${siteConfig.resumeLabel} `;
+    link.setAttribute('aria-label', `${siteConfig.resumeLabel} (PDF)`);
+  } else {
+    link.href = `${emailHref}?subject=Anfrage%20Lebenslauf`;
+  }
+});
+if (siteConfig.resumeUrl) {
+  document.querySelectorAll('[data-resume-note]').forEach((note) => {
+    note.textContent = 'Lebenslauf als PDF öffnen.';
   });
-  selectTab(tabs[0]);
 }
 
 const copyButton = document.querySelector('.copy-email');
@@ -73,38 +74,30 @@ if (copyButton && navigator.clipboard && window.isSecureContext) {
   copyButton.addEventListener('click', async () => {
     const status = document.querySelector('.copy-status');
     try {
-      await navigator.clipboard.writeText('fonsekajan93@gmail.com');
-      copyButton.textContent = 'Kopiert ✓';
-      status.textContent = 'E-Mail-Adresse wurde kopiert.';
+      await navigator.clipboard.writeText(siteConfig.email);
+      copyButton.textContent = 'E-Mail kopiert ✓';
+      status.textContent = 'E-Mail-Adresse in die Zwischenablage kopiert.';
     } catch {
-      copyButton.textContent = 'Bitte die Adresse direkt markieren und kopieren.';
-      status.textContent = 'Kopieren nicht möglich. Bitte die E-Mail-Adresse manuell kopieren.';
+      copyButton.textContent = 'Kopieren nicht möglich';
+      status.classList.remove('sr-only');
+      status.textContent = 'Bitte markiere und kopiere die E-Mail-Adresse direkt.';
     }
   });
-}
-
-if (applicationUrl) {
-  const applicationLink = document.querySelector('[data-application-link]');
-  if (applicationLink) {
-    applicationLink.href = applicationUrl;
-    applicationLink.textContent = 'Bewerbung ansehen ↗';
-    document.querySelector('[data-application-note]').textContent = 'Meine Bewerbungsunterlagen.';
-  }
 }
 
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
-if ('IntersectionObserver' in window && navigation) {
+if (navigation && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       navigation.querySelectorAll('a').forEach((link) => {
-        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
     });
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+  }, { rootMargin: '-15% 0px -60% 0px' });
   document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
 }
