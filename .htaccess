@@ -1,0 +1,32 @@
+# Prepared for the domain document root on Apache/STRATO webhosting.
+# Test these directives on the actual hosting package before deployment.
+# Requires mod_rewrite, mod_headers and the corresponding AllowOverride rights.
+# Intentionally not wrapped in IfModule: missing security modules must not fail silently.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Block hidden files and directories; leave certificate validation paths available.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+
+# Development, internal documentation, dependency and backup directories are not public.
+RewriteRule (^|/)(?:dev|docs|tests?|tools|scripts|node_modules|backups?|dist)(?:/|$) - [F,L,NC]
+
+# Public site.config.js is intentional; build/release configuration and backups are not.
+RewriteRule (^|/)(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|Dockerfile|compose\.ya?ml)(?:/|$) - [F,L,NC]
+RewriteRule \.(?:mjs|cjs|map|md|toml|ya?ml|log|sql|bak|backup|old|orig|swp|swo|zip|tar|gz|7z)$ - [F,L,NC]
+RewriteRule ~$ - [F,L]
+
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "no-referrer"
+Header always set X-Frame-Options "DENY"
+Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), clipboard-read=(), clipboard-write=(self), display-capture=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+
+# HTTPS redirection is deliberately not enabled here yet.
+# First validate the certificate for jan-fonseka.de and any used www hostname.
+# Then enable STRATO's permanent "SSL erzwingen" redirect and test it.
+# HSTS is deliberately absent. Do not add includeSubDomains or preload without a separate review.

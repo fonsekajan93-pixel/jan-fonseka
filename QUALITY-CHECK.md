@@ -1,5 +1,7 @@
 # Redesign-Prüfung — 10.10.2026
 
+Historischer Prüfstand vor dem Kontakt-/Sicherheitsaudit. Für den aktuellen Zustand gilt [AUDIT-REPORT.md](AUDIT-REPORT.md); insbesondere die frühere E-Mail-Anfrage ist bis zur Aliasprüfung gesperrt.
+
 ## Umgesetzt und geprüft
 
 - Visueller Neubau mit Midnight-Navy, Bernstein, lokalem Sans-Serif-Font und einer zurückhaltenden Netzwerk-/Sternenzeichnung. Webdesign ist Zusatzpraxis; Ausbildung und Systemintegration sind der Schwerpunkt.

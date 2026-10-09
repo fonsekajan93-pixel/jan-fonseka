@@ -176,6 +176,15 @@ details > p { color: var(--muted); font-size: .79rem; padding-bottom: 7px; }
 .contact h2 { margin-top: 20px; }
 .contact-intro { color: var(--muted); font-size: .86rem; max-width: 425px; margin-top: 20px; }
 .contact-links { align-self: end; min-width: 0; }
+.contact-pending { border-left: 2px solid var(--accent); background: var(--surface); padding: 14px 17px; font-size: .84rem; color: var(--muted); }
+.email-disclosure { margin-top: 0; }
+.email-disclosure summary { font-size: .9rem; min-height: 48px; }
+.email-actions { padding-block: 12px 4px; }
+.email-address { overflow-wrap: anywhere; font-size: 1.05rem; margin-bottom: 15px; }
+.email-actions .copy-email { margin-left: 14px; font-size: .8rem; }
+.copy-status { font-size: .78rem; color: var(--muted); min-height: 1.7em; margin-top: 10px; }
+.contact-fallback { font-size: .72rem; color: var(--muted); margin-top: 14px; }
+.contact-fallback a { text-decoration: underline; text-underline-offset: 3px; }
 .contact-email { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(.89rem, 3.8vw, 1.3rem); padding-block: 10px 18px; border-bottom: 1px solid var(--line); letter-spacing: -.02em; }
 .contact-email:hover { color: var(--accent); }
 .contact-tools { display: flex; flex-wrap: wrap; gap: 0 23px; font-size: .73rem; color: var(--muted); padding-top: 4px; }
@@ -198,6 +207,7 @@ details > p { color: var(--muted); font-size: .79rem; padding-bottom: 7px; }
 .legal h2 { font-size: 1.2rem; margin-block: 30px 12px; letter-spacing: -.02em; }
 .legal p, .legal li { color: var(--muted); font-size: .9rem; line-height: 1.85; }
 .legal a { text-decoration: underline; text-underline-offset: 4px; }
+.legal { overflow-wrap: anywhere; }
 .legal .notice { border-left: 2px solid var(--accent); padding: 15px 18px; background: var(--surface); color: var(--text); margin-bottom: 25px; }
 .legal-header-link { display: flex; align-items: center; min-height: 44px; font-size: .8rem; color: var(--muted); }
 

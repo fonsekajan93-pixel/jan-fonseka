@@ -36,40 +36,46 @@ if (menuButton && navigation) {
   syncMenu();
 }
 
-// HTML contains working email fallbacks, including when JavaScript is disabled.
+// The legal page is the static, JavaScript-independent contact fallback.
+// Delayed display only discourages basic scraping. It cannot identify people or stop bots.
+const emailIsReady = siteConfig.emailVerified === true && /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(siteConfig.email);
+const resumeIsReady = siteConfig.resumeUrl === 'assets/lebenslauf-jan-fonseka.pdf';
 const emailHref = `mailto:${siteConfig.email}`;
-document.querySelectorAll('[data-email]').forEach((link) => {
-  link.href = link.dataset.emailSubject
-    ? `${emailHref}?subject=${encodeURIComponent(link.dataset.emailSubject)}`
-    : emailHref;
-  if (link.classList.contains('contact-email')) {
-    link.firstChild.textContent = `${siteConfig.email} `;
-  }
-});
-document.querySelectorAll('[data-github]').forEach((link) => {
-  link.href = siteConfig.githubUrl;
-});
-document.querySelectorAll('[data-whatsapp]').forEach((link) => {
-  if (siteConfig.whatsappNumber) link.href = `https://wa.me/${siteConfig.whatsappNumber}`;
-  else link.hidden = true;
-});
-document.querySelectorAll('[data-resume]').forEach((link) => {
-  if (siteConfig.resumeUrl) {
-    link.href = siteConfig.resumeUrl;
-    link.firstChild.textContent = `${siteConfig.resumeLabel} `;
-    link.setAttribute('aria-label', `${siteConfig.resumeLabel} (PDF)`);
-  } else {
-    link.href = `${emailHref}?subject=Anfrage%20Lebenslauf`;
-  }
-});
-if (siteConfig.resumeUrl) {
-  document.querySelectorAll('[data-resume-note]').forEach((note) => {
-    note.textContent = 'Lebenslauf als PDF öffnen.';
+const disclosure = document.querySelector('[data-email-disclosure]');
+const contactStatus = document.querySelector('[data-contact-status]');
+if (emailIsReady && disclosure) {
+  disclosure.hidden = false;
+  if (contactStatus) contactStatus.hidden = true;
+  disclosure.addEventListener('toggle', () => {
+    if (!disclosure.open) return;
+    const address = disclosure.querySelector('[data-email-address]');
+    address.textContent = siteConfig.email;
+    disclosure.querySelector('[data-email-write]').href = emailHref;
   });
 }
+document.querySelectorAll('[data-email-subject]').forEach((link) => {
+  if (emailIsReady) link.href = `${emailHref}?subject=${encodeURIComponent(link.dataset.emailSubject)}`;
+});
+document.querySelectorAll('[data-github]').forEach((link) => {
+  if (/^https:\/\/github\.com\/[a-z0-9-]+\/?$/i.test(siteConfig.githubUrl)) link.href = siteConfig.githubUrl;
+});
+document.querySelectorAll('[data-resume]').forEach((link) => {
+  if (resumeIsReady) {
+    link.href = siteConfig.resumeUrl;
+    link.querySelector('[data-resume-label]').textContent = siteConfig.resumeLabel;
+    link.setAttribute('aria-label', `${siteConfig.resumeLabel} (PDF)`);
+  } else if (emailIsReady) {
+    link.href = 'impressum.html#kontakt';
+    link.querySelector('[data-resume-label]').textContent = 'Lebenslauf anfragen';
+  }
+});
+document.querySelectorAll('[data-resume-note]').forEach((note) => {
+  if (resumeIsReady) note.textContent = 'Lebenslauf als PDF öffnen.';
+  else if (emailIsReady) note.textContent = 'Meinen Lebenslauf erhältst du auf Anfrage. Die E-Mail-Adresse steht im Impressum.';
+});
 
 const copyButton = document.querySelector('.copy-email');
-if (copyButton && navigator.clipboard && window.isSecureContext) {
+if (emailIsReady && copyButton && navigator.clipboard && window.isSecureContext) {
   copyButton.hidden = false;
   copyButton.addEventListener('click', async () => {
     const status = document.querySelector('.copy-status');
@@ -79,7 +85,6 @@ if (copyButton && navigator.clipboard && window.isSecureContext) {
       status.textContent = 'E-Mail-Adresse in die Zwischenablage kopiert.';
     } catch {
       copyButton.textContent = 'Kopieren nicht möglich';
-      status.classList.remove('sr-only');
       status.textContent = 'Bitte markiere und kopiere die E-Mail-Adresse direkt.';
     }
   });

@@ -1,10 +1,12 @@
-import { copyFile, lstat, mkdir, readdir, realpath, rm } from 'node:fs/promises';
+import { copyFile, lstat, mkdir, readFile, readdir, realpath, rm } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Only explicitly approved public files are copied; never copy the repository.
 const projectRoot = await realpath(dirname(fileURLToPath(import.meta.url)));
-const outputDirectory = resolve(projectRoot, 'dist');
+const previewOnly = process.argv.includes('--preview');
+if (process.argv.slice(2).some((argument) => argument !== '--preview')) throw new Error('Usage: node build.mjs [--preview]');
+const outputDirectory = resolve(projectRoot, previewOnly ? '.preview/site' : 'dist');
 const publicFiles = [
   'index.html',
   'styles.css',
@@ -12,6 +14,8 @@ const publicFiles = [
   'site.config.js',
   'impressum.html',
   'datenschutz.html',
+  '404.html',
+  '.htaccess',
   'assets/favicon.svg',
   'assets/inter-latin.woff2',
   'assets/jan-fonseka.webp',
@@ -25,11 +29,25 @@ const isInsideProject = (path) => {
 };
 
 // Limit cleanup to this build's exact output directory, including on Windows.
-if (!samePath(outputDirectory, join(projectRoot, 'dist')) || !isInsideProject(outputDirectory)) {
-  throw new Error('Unsafe build output: expected the dist directory inside this project.');
+if (![join(projectRoot, 'dist'), join(projectRoot, '.preview', 'site')].some((path) => samePath(outputDirectory, path)) || !isInsideProject(outputDirectory)) {
+  throw new Error('Unsafe build output directory.');
 }
 
 const { siteConfig } = await import(pathToFileURL(join(projectRoot, 'site.config.js')).href);
+const { releaseChecks } = await import(pathToFileURL(join(projectRoot, 'release.config.mjs')).href);
+if (!previewOnly) {
+  const requiredChecks = ['legalDetailsConfirmed', 'hostingAndEmailPrivacyConfirmed', 'httpsAndRedirectVerified', 'stratoHeadersAndAccessVerified', 'ownerApprovedPublication'];
+  const blockers = requiredChecks.filter((name) => releaseChecks[name] !== true);
+  if (siteConfig.emailVerified !== true) blockers.push('emailVerified: delivery and reply-as-alias test');
+  const homeHtml = await readFile(join(projectRoot, 'index.html'), 'utf8');
+  if (/data-contact-status|Der E-Mail-Kontakt wird vorbereitet/.test(homeHtml)) blockers.push('index.html: static contact fallback still describes a pending mailbox');
+  for (const legalPage of ['impressum.html', 'datenschutz.html']) {
+    const html = await readFile(join(projectRoot, legalPage), 'utf8');
+    if (html.includes('data-legal-blocker')) blockers.push(`${legalPage}: unresolved legal draft`);
+    if (!html.includes(`href="mailto:${siteConfig.email}"`)) blockers.push(`${legalPage}: static verified email missing`);
+  }
+  if (blockers.length) throw new Error(`Release blocked:\n- ${blockers.join('\n- ')}\nUse node build.mjs --preview for LOCAL review only.`);
+}
 const resumeUrl = siteConfig.resumeUrl;
 if (typeof resumeUrl !== 'string') {
   throw new Error('siteConfig.resumeUrl must be an empty string or the approved local PDF path.');
@@ -74,18 +92,28 @@ async function inspectOutputDirectory(directory) {
   }
 }
 
-let outputExists = false;
-try {
-  await lstat(outputDirectory);
-  outputExists = true;
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
+// Check every existing output parent, not only the final directory.
+let outputParent = projectRoot;
+for (const part of relative(projectRoot, outputDirectory).split(/[\\/]/)) {
+  outputParent = join(outputParent, part);
+  try {
+    const stats = await lstat(outputParent);
+    if (!stats.isDirectory() || stats.isSymbolicLink() || !samePath(await realpath(outputParent), outputParent)) {
+      throw new Error(`Unsafe output parent: ${outputParent}`);
+    }
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
-if (outputExists) {
-  await inspectOutputDirectory(outputDirectory);
-  await rm(outputDirectory, { recursive: true });
+async function clearGeneratedDirectory(directory) {
+  if (![join(projectRoot, 'dist'), join(projectRoot, '.preview', 'site')].some((path) => samePath(directory, path))) {
+    throw new Error('Refusing to clear an unexpected directory.');
+  }
+  try {
+    await inspectOutputDirectory(directory);
+    await rm(directory, { recursive: true });
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
-await mkdir(outputDirectory);
+await clearGeneratedDirectory(outputDirectory);
+await mkdir(outputDirectory, { recursive: true });
 
 for (const publicFile of publicFiles) {
   const destination = join(outputDirectory, publicFile);
@@ -94,5 +122,11 @@ for (const publicFile of publicFiles) {
 }
 
 console.log(`Prepared ${publicFiles.length} public files in ${outputDirectory}.`);
-console.log(resumeUrl ? 'Approved resume PDF included.' : 'No resume PDF configured; the email request remains available.');
+if (previewOnly) {
+  // An old upload bundle may still contain superseded contacts. Do not leave it available.
+  await clearGeneratedDirectory(join(projectRoot, 'dist'));
+  console.log('Local review only. Removed any stale generated dist bundle; release remains blocked.');
+}
+console.log(resumeUrl ? 'Approved resume PDF included.' : 'No resume PDF configured. No download is advertised.');
+console.log(siteConfig.emailVerified ? 'Contact enabled after owner verification.' : 'Email contact is pending verification and not enabled.');
 console.log('Local build only. No files have been uploaded or published.');
