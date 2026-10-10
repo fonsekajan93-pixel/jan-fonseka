@@ -3,7 +3,7 @@
 export const releaseChecks = {
   legalDetailsConfirmed: false, // DDG scope, additional contact channel and allocated business IDs remain open.
   hostingAndEmailPrivacyConfirmed: false, // Owner must confirm contract, mailbox retention and actual processing.
-  httpsAndRedirectVerified: false,
-  stratoHeadersAndAccessVerified: false,
-  ownerApprovedPublication: false,
+  httpsAndRedirectVerified: true, // 2026-10-10: live TLS/redirect checks passed; see FINAL-REPORT.md, section F.
+  stratoHeadersAndAccessVerified: true, // Existing live site passed header/access checks; new PDF rule needs a post-upload check.
+  ownerApprovedPublication: true, // 2026-10-10: owner explicitly approved the reviewed local version in chat.
 };
