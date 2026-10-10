@@ -4,9 +4,9 @@ Mobile-first mit HTML, CSS und Vanilla JavaScript. Keine Laufzeitbibliotheken, k
 
 ## Aktueller Freigabestand
 
-Die Anschrift und der getestete Kontaktalias `kontakt@jan-fonseka.de` sind eingetragen. Private Telefonnummer, WhatsApp und private E-Mail-Adresse wurden aus der aktuellen Website entfernt. Vor Veröffentlichung des neuen Stands bleiben rechtliche/vertragliche Bestätigungen, die native PDF-Prüfung und die ausdrückliche Veröffentlichungsfreigabe offen.
+Die Anschrift und der getestete Kontaktalias `kontakt@jan-fonseka.de` sind eingetragen. Am 10.10.2026 hat der Eigentümer seine Telefonnummer ausdrücklich für das Impressum freigegeben; sie steht ausschließlich dort als antippbarer Telefonlink. WhatsApp und private E-Mail-Adressen bleiben entfernt. Wirtschafts-ID, STRATO-Zielpostfach, AVV und Löschverfahren einschließlich lokaler Mailarchive sind vom Betreiber bestätigt. Der Stand ist zur lokalen Release-Vorbereitung freigegeben; alle Release-Checks sind aktiviert.
 
-Aktueller Abschlusscheck vom 10.10.2026: HTTPS, HTTP-Weiterleitungen und die vorbereiteten Sicherheitsheader der bereits veröffentlichten Version wurden erfolgreich geprüft. Der lokale neue Stand bietet direkten E-Mail-Kontakt und den öffentlichen Lebenslauf. Maßgeblich ist [FINAL-REPORT.md](FINAL-REPORT.md); der ältere Auditbericht bleibt als historischer Stand erhalten. Rechtliche Einzelfragen, tatsächliche Hosting-/Mailverarbeitung und die ausdrückliche Freigabe des neuen Stands bleiben offen.
+Aktueller Abschlusscheck vom 10.10.2026: HTTPS, HTTP-Weiterleitungen und Sicherheitsheader der bereits veröffentlichten Version wurden erfolgreich geprüft. Der lokale neue Stand bietet direkten E-Mail-Kontakt und den öffentlichen Lebenslauf. Maßgeblich ist [FINAL-REPORT.md](FINAL-REPORT.md); der ältere Auditbericht bleibt als historischer Stand erhalten. Das Uploadpaket wird mit `node build.mjs` in `dist/` erstellt. Keine anwaltliche Rechtsprüfung behauptet. Native PDF-Anzeige auf echten Zielgeräten und die neue PDF-Headerregel sind nach manuellem Upload noch zu prüfen. Kein automatischer Push oder Upload.
 
 - [Auditbericht](AUDIT-REPORT.md): Änderungen, Tests und Grenzen.
 - [STRATO-Checkliste](STRATO-CHECKLIST.md): DNS, Mail, HTTPS, Serverkonfiguration und Veröffentlichung.

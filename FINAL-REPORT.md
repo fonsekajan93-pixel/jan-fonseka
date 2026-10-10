@@ -31,7 +31,7 @@ Direkte `mailto:kontakt@jan-fonseka.de`-Links im Hero, Kontaktbereich, Praktikum
 
 Kopierfunktion im Browser mit sichtbarer und vorgelesener Statusmeldung geprüft. Automatisierte Tests decken Erfolg, verweigerten Clipboard-Zugriff, unsicheren Kontext und ungültige Konfiguration ab. Der vorhandene Inhalt der Zwischenablage wird nicht ausgelesen. Die externe Mail-App wurde nicht geöffnet und keine Nachricht versendet; die geprüften Links übergeben Empfänger und Betreff korrekt. Empfang/Versand hat der Eigentümer zuvor bestätigt.
 
-Kein Formular, CAPTCHA, PHP-Endpunkt, Telefon oder WhatsApp. STRATO-Spamfilter im Kundenkonto beibehalten. Ein späteres Formular würde serverseitige Eingabevalidierung, Bot-Prüfung, Rate Limiting, Größenbegrenzung und Schutz vor Header-Injection brauchen; es ist nicht implementiert.
+Kein Formular, CAPTCHA, PHP-Endpunkt oder WhatsApp. Nach ausdrücklicher Betreiberfreigabe steht ausschließlich im Impressum die Telefonnummer `0174 3279098` als antippbarer Link `tel:+491743279098`. Der übrige Kontaktbereich bleibt E-Mail-basiert. STRATO-Spamfilter im Kundenkonto beibehalten. Ein späteres Formular würde serverseitige Eingabevalidierung, Bot-Prüfung, Rate Limiting, Größenbegrenzung und Schutz vor Header-Injection brauchen; es ist nicht implementiert.
 
 ## D. Design, Inhalte und Funktionstest
 
@@ -43,16 +43,16 @@ Projekt 1 beruht auf [dem öffentlichen Cisco-Teamprojekt](https://github.com/fo
 
 ## E. Rechtliches
 
-Nachtrag vom 10.10.2026: Der Betreiber hat `DE463760275` als Wirtschaftsnummer mitgeteilt; sie ist entsprechend als Wirtschafts-Identifikationsnummer im Impressum ergänzt, ohne eine zusätzliche USt-IdNr.-Zuteilung oder ein nicht genanntes Unterscheidungsmerkmal zu behaupten. Zielpostfach bei STRATO und vorhandene AVV sind vom Betreiber bestätigt. E-Mail-Archivierung auch auf dem eigenen Rechner ist nun in der Datenschutzerklärung berücksichtigt; die zuvor nicht bestätigte Zusage einer sofortigen Löschung nach Erledigung wurde entfernt. Eine tatsächliche Löschroutine für Postfach und Archivkopien bleibt zu vereinbaren. Die folgenden Prüfpunkte sind der ursprüngliche Auditstand; die genannten Bestätigungen beantworten den Nummern- und Zielpostfach-/AVV-Teil, nicht die zusätzlichen Kontakt- und Löschfragen.
+Abschließende Betreiberbestätigungen vom 10.10.2026: `DE463760275` ist als Wirtschafts-Identifikationsnummer ergänzt, ohne eine zusätzliche USt-IdNr.-Zuteilung oder ein nicht genanntes Unterscheidungsmerkmal zu behaupten. STRATO-Zielpostfach und vorhandene AVV sind bestätigt. Die Archivierung von E-Mails auch auf dem eigenen Rechner und die bestätigte regelmäßige Prüfung/Löschung einschließlich lokaler Archivkopien stehen im Datenschutz. Eine feste Frist oder automatische technische Löschung wird nicht erfunden.
 
-Name, bestätigte ladungsfähige Anschrift und E-Mail sind unverändert im Impressum; Links aus allen vier Seiten vorhanden. Kein privater Steuerwert ergänzt und keine Rechtssicherheit behauptet.
+Name, bestätigte ladungsfähige Anschrift und E-Mail sind unverändert im Impressum; Links aus allen vier Seiten vorhanden. Nach ausdrücklicher Freigabe ist die Telefonnummer ausschließlich dort ergänzt. Keine persönliche Steuer-ID oder Steuernummer ergänzt und keine Rechtssicherheit behauptet.
 
-Vor Freigabe bleiben konkrete Betreiberfragen offen:
+Erledigte Freigabepunkte:
 
-1. Ob und in welchem Umfang [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html) wegen der Darstellung der Selbstständigkeit gilt und ein zusätzlicher schneller Kommunikationsweg nötig ist. Eine private Telefonnummer wird nicht ohne Freigabe veröffentlicht. Name/Anschrift sind auch mit Blick auf [§ 18 MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18) vorhanden.
-2. Ob tatsächlich eine USt-IdNr. oder Wirtschafts-IdNr. zugeteilt wurde. Die zuvor beschriebenen elfstelligen privaten Nummern werden dafür nicht verwendet.
-3. STRATO-Vertrag/AVV, tatsächliche Empfänger bzw. Mailweiterleitung, Zugriff anderer Personen und eventuelle Drittlandverarbeitung sowie eigene Archivierung und Löschung von Anfragen bestätigen. Funktionierende Zustellung belegt diese Vertrags- und Verarbeitungspunkte nicht.
-4. Die Aussage, dass keine Serverlogs dauerhaft heruntergeladen werden, und das beschriebene Löschverfahren müssen zur tatsächlichen Praxis passen.
+1. Die Anbieterangaben werden vorsorglich nach [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html) bereitgehalten. Der zusätzliche Telefonkontakt ist vom Betreiber ausdrücklich genehmigt; eine Ausnahme für ein rein privates Portfolio wird nicht behauptet. Name/Anschrift sind auch mit Blick auf [§ 18 MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18) vorhanden.
+2. Die mitgeteilte Wirtschafts-ID ist eingebunden. Die zuvor beschriebenen elfstelligen privaten Nummern werden nicht veröffentlicht. Die amtliche Zuteilung wurde nicht durch eine Einzelabfrage überprüft.
+3. Zielpostfach bei STRATO, AVV und Löschverfahren einschließlich eigener Mailarchive sind vom Betreiber bestätigt. Vertrag und Rechner wurden nicht eingesehen; keine erfundenen Empfänger oder Zusicherung ausschließlich deutscher Verarbeitung ergänzt.
+4. Die nicht bestätigte Aussage, dass keine Serverlogs dauerhaft heruntergeladen werden, ist entfernt. Zusätzliche künftige Protokollarchive müssten gesondert bewertet werden.
 
 Die Datenschutzerklärung passt zum geprüften statischen Code: lokale Ressourcen, keine externen Widgets, kein Code-Tracking oder Browserspeicher. STRATO nennt für Sicherheits-IP-Protokolle [maximal sieben Tage](https://www.strato.de/faq/vertrag/fragen-zur-auftragsverarbeitungsvertrag-avv-und-der-neuen-eu-datenschutzgrundverordnung-dsgvo/) und für Kundenlogfiles [sechs Wochen Abruf mit anonymisierten IP-Adressen](https://www.strato.de/faq/hosting/wo-finde-ich-eine-statistik-ueber-die-zugriffe-auf-meine-internetseite/). Diese Anbieterangaben sind im konkreten Vertrag zu bestätigen; sie sind keine erfundene einheitliche Speicherfrist für alle Daten.
 
@@ -66,7 +66,7 @@ Live-Startseite per GET: kein Set-Cookie und keine unverschlüsselten HTTP-Resso
 
 ## G. STRATO und FileZilla
 
-Nach Klärung und ausdrücklicher Freigabe die belegten Prüfpunkte in `release.config.mjs` bestätigen und `node build.mjs` ausführen. Anschließend nur den Inhalt von `dist/` in das für die Domain bestätigte Webverzeichnis übertragen:
+Alle Prüfpunkte in `release.config.mjs` sind nach den dokumentierten Tests und Betreiberfreigaben bestätigt. `node build.mjs` erstellt das Uploadpaket mit exakt 13 Dateien. Per FileZilla nur den Inhalt von `dist/` in das für die Domain bestätigte Webverzeichnis übertragen:
 
 ```text
 .htaccess
@@ -90,10 +90,8 @@ Ignorieren: `.git`, `.gitignore`, `.preview`, `.openai`, alle Markdown-Dateien, 
 
 ## H. Offene Punkte und Release
 
-Aktuell nach weiterer Betreiberbestätigung vom 10.10.2026: Die regelmäßige Prüfung und Löschung erledigter Anfragen einschließlich lokaler Archivkopien ist bestätigt und im Datenschutz ergänzt. `hostingAndEmailPrivacyConfirmed` steht deshalb auf `true`. Die unbelegte öffentliche Behauptung über nicht heruntergeladene Serverlogs ist entfernt. Einziger verbleibender Release-Flag-Blocker ist `legalDetailsConfirmed` wegen der zusätzlichen Kontaktweg-/DDG-Frage. Es wurden keine E-Mails oder Archivdateien gelöscht; die Website dokumentiert die vom Betreiber bestätigte Vorgehensweise. Die folgenden Freigabeabsätze dokumentieren den davorliegenden Prüfstand.
+Die Betreiberfreigabe liegt vor, zuletzt ausdrücklich für die Telefonnummer im Impressum und die Fertigstellung. Alle fünf Release-Flags sind `true`; keine noch offene Betreiberangabe wird pauschal als geprüft ausgegeben. Die technischen Flags beruhen auf den dokumentierten Live-Prüfungen unter F, die Anbieter-/Mailangaben auf Quellenprüfung und ausdrücklichen Betreiberbestätigungen unter E. Es wurden keine E-Mails oder Archivdateien gelöscht.
 
-Der Vorschaubuild enthält exakt 13 öffentliche Dateien und ist nutzbar. Der tatsächliche Release-Befehl wurde ebenfalls ausgeführt und stoppt wie vorgesehen. `dist/` wurde nicht erstellt.
+Vorschau und Release enthalten jeweils exakt 13 öffentliche Dateien. Der Release-Build ist für den manuellen FileZilla-Upload vorbereitet. Die Prüfung des Uploadpakets umfasst Dateiliste und bytegleichen Inhalt gegenüber den erlaubten Quelldateien, einschließlich `.htaccess` und PDF. Interne Dokumentation, Entwicklungsdateien und Git-Daten sind ausgeschlossen. Kein Upload oder Push wurde durchgeführt.
 
-Freigabeaktualisierung vom 10.10.2026: Der Eigentümer hat den vorgelegten Stand mit „von mir aus freigegeben“ ausdrücklich genehmigt. `ownerApprovedPublication`, `httpsAndRedirectVerified` und `stratoHeadersAndAccessVerified` stehen nun auf `true`; die technischen Werte beruhen auf den dokumentierten tatsächlichen Live-Prüfungen unter F. Die neue PDF-Headerregel bleibt nach einem Upload am Zielhost zu prüfen. `legalDetailsConfirmed` und `hostingAndEmailPrivacyConfirmed` bleiben `false`, weil die konkreten Angaben unter E noch nicht bestätigt wurden. Die Veröffentlichungsfreigabe ersetzt keine Tatsachenbestätigung dieser Betreiberangaben. Kein Upload oder Push wurde durchgeführt.
-
-Noch nötig: die Betreiberangaben unter E klären, die native PDF-Anzeige auf echten Zielgeräten prüfen und nach einem Upload die neue PDF-Regel auf STRATO verifizieren. Eine tatsächliche QR-Code-Prüfung über Mobilfunk ist ebenfalls noch nicht erfolgt. Der neue Stand ist vom Eigentümer freigegeben; ein automatischer Upload oder Push wurde nicht ausgeführt.
+Nach manuellem Upload noch prüfen: native PDF-Anzeige auf echten Zielgeräten, neue PDF-Regel und tatsächliche Antwortheader auf STRATO sowie QR-Code-Aufruf über Mobilfunk. Die weiterhin graue native PDF-Ansicht im Codex-Browser bleibt eine dokumentierte Prüfgrenze, kein als bestanden ausgegebener Android-/iOS-Test. Keine anwaltliche Rechtsprüfung behauptet.

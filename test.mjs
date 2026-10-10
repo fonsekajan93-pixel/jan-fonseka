@@ -14,7 +14,12 @@ for (const [name,html] of Object.entries(documents)) {
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`${name}: one h1 required`);
   assert.match(html,/<html lang="de">/);
   assert.match(html,/<footer\b[\s\S]*href="\/?impressum.html"[\s\S]*href="\/?datenschutz.html"/);
-  assert.doesNotMatch(html,/tel:|wa\.me\/|api\.whatsapp|@gmail\.|\+49\s*\d|<form\b|<iframe\b|<script[^>]+src="https?:/i);
+  assert.doesNotMatch(html,/wa\.me\/|api\.whatsapp|@gmail\.|<form\b|<iframe\b|<script[^>]+src="https?:/i);
+  if (name === 'impressum.html') {
+    assert.deepEqual([...html.matchAll(/href="(tel:[^"]+)"/g)].map(match => match[1]), ['tel:+491743279098']);
+    assert.match(html, /href="tel:\+491743279098">0174 3279098<\/a>/);
+    assert.doesNotMatch(html.replace('tel:+491743279098', ''), /tel:|\+49\s*\d/);
+  } else assert.doesNotMatch(html, /tel:|\+49\s*\d|0174\s*3279098/);
   for (const link of html.matchAll(/<a\b[^>]*>/g)) {
     if (/target="_blank"/.test(link[0])) assert.match(link[0],/rel="noopener noreferrer"/);
   }
@@ -22,6 +27,7 @@ for (const [name,html] of Object.entries(documents)) {
     const href = match[1];
     if (/^https:\/\//.test(href)) continue;
     if (/^mailto:/.test(href)) { assert(siteConfig.emailVerified); assert(href.startsWith(`mailto:${siteConfig.email}`)); continue; }
+    if (href === 'tel:+491743279098' && name === 'impressum.html') continue;
     assert(!/^[a-z]+:/i.test(href),`${name}: unexpected URL scheme`);
     const [path,fragment] = href.replace(/^\//,'').split('#');
     const target = path || name;
