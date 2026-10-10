@@ -1,6 +1,6 @@
 # Redesign-Prüfung — 10.10.2026
 
-Historischer Prüfstand vor dem Kontakt-/Sicherheitsaudit. Für den aktuellen Zustand gilt [AUDIT-REPORT.md](AUDIT-REPORT.md); insbesondere die frühere E-Mail-Anfrage ist bis zur Aliasprüfung gesperrt.
+Historischer Prüfstand vor dem Kontakt-/Sicherheitsaudit. Für den aktuellen Zustand gilt [FINAL-REPORT.md](FINAL-REPORT.md). Der Alias ist inzwischen bestätigt, der öffentliche Lebenslauf eingebunden und der direkte E-Mail-Kontakt aktiv.
 
 ## Umgesetzt und geprüft
 

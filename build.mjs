@@ -19,6 +19,7 @@ const publicFiles = [
   'assets/favicon.svg',
   'assets/inter-latin.woff2',
   'assets/jan-fonseka.webp',
+  'assets/cisco-netzwerkplan.png',
 ];
 
 const normalizePath = (value) => process.platform === 'win32' ? value.toLowerCase() : value;

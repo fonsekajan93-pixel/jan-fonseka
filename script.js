@@ -36,22 +36,14 @@ if (menuButton && navigation) {
   syncMenu();
 }
 
-// The legal page is the static, JavaScript-independent contact fallback.
-// Delayed display only discourages basic scraping. It cannot identify people or stop bots.
+// Static HTML already provides the confirmed address and links without JavaScript.
+// The public address is not a bot barrier; spam filtering remains with the mail provider.
 const emailIsReady = siteConfig.emailVerified === true && /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(siteConfig.email);
 const resumeIsReady = siteConfig.resumeUrl === 'assets/lebenslauf-jan-fonseka.pdf';
 const emailHref = `mailto:${siteConfig.email}`;
-const disclosure = document.querySelector('[data-email-disclosure]');
-const contactStatus = document.querySelector('[data-contact-status]');
-if (emailIsReady && disclosure) {
-  disclosure.hidden = false;
-  if (contactStatus) contactStatus.hidden = true;
-  disclosure.addEventListener('toggle', () => {
-    if (!disclosure.open) return;
-    const address = disclosure.querySelector('[data-email-address]');
-    address.textContent = siteConfig.email;
-    disclosure.querySelector('[data-email-write]').href = emailHref;
-  });
+if (emailIsReady) {
+  document.querySelectorAll('[data-email-address]').forEach((address) => { address.textContent = siteConfig.email; });
+  document.querySelectorAll('[data-email-write]').forEach((link) => { link.href = emailHref; });
 }
 document.querySelectorAll('[data-email-subject]').forEach((link) => {
   if (emailIsReady) link.href = `${emailHref}?subject=${encodeURIComponent(link.dataset.emailSubject)}`;
@@ -65,13 +57,13 @@ document.querySelectorAll('[data-resume]').forEach((link) => {
     link.querySelector('[data-resume-label]').textContent = siteConfig.resumeLabel;
     link.setAttribute('aria-label', `${siteConfig.resumeLabel} (PDF)`);
   } else if (emailIsReady) {
-    link.href = 'impressum.html#kontakt';
+    link.href = `${emailHref}?subject=${encodeURIComponent('Anfrage Lebenslauf Jan Fonseka')}`;
     link.querySelector('[data-resume-label]').textContent = 'Lebenslauf anfragen';
   }
 });
 document.querySelectorAll('[data-resume-note]').forEach((note) => {
   if (resumeIsReady) note.textContent = 'Lebenslauf als PDF öffnen.';
-  else if (emailIsReady) note.textContent = 'Meinen Lebenslauf erhältst du auf Anfrage. Die E-Mail-Adresse steht im Impressum.';
+  else if (emailIsReady) note.textContent = 'Meinen Lebenslauf erhalten Sie auf Anfrage per E-Mail.';
 });
 
 const copyButton = document.querySelector('.copy-email');
@@ -85,7 +77,7 @@ if (emailIsReady && copyButton && navigator.clipboard && window.isSecureContext)
       status.textContent = 'E-Mail-Adresse in die Zwischenablage kopiert.';
     } catch {
       copyButton.textContent = 'Kopieren nicht möglich';
-      status.textContent = 'Bitte markiere und kopiere die E-Mail-Adresse direkt.';
+      status.textContent = 'Bitte markieren und kopieren Sie die E-Mail-Adresse direkt.';
     }
   });
 }

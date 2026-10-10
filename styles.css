@@ -43,7 +43,7 @@ button, a, summary { outline-offset: 5px; }
 .section-number { color: var(--accent); margin-right: 4px; }
 .mono { font-size: .64rem; letter-spacing: .04em; }
 .small-line { width: 24px; height: 1px; background: var(--accent); }
-.section { padding-block: 64px; }
+.section { padding-block: 52px; }
 .section-heading { margin-bottom: 30px; }
 .section-heading .eyebrow { margin-bottom: 20px; }
 .heading-split { display: grid; gap: 24px; }
@@ -72,6 +72,9 @@ button, a, summary { outline-offset: 5px; }
 .hero .eyebrow { font-size: .59rem; }
 .hero h1 { font-size: clamp(1.8rem, 6.95vw, 2.8rem); margin-top: 21px; line-height: 1.15; letter-spacing: -.045em; }
 .hero-name { display: block; color: var(--text); font-size: 1.18rem; font-weight: 500; letter-spacing: -.02em; margin-bottom: 14px; }
+.hero-specialism { display: block; font-size: .74em; line-height: 1.4; letter-spacing: -.035em; }
+.hero-contact { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--muted); font-size: .76rem; margin-top: 5px; }
+.hero-contact:hover { color: var(--accent); }
 .hero-role { font-size: .93rem; line-height: 1.5; font-weight: 500; margin-top: 18px; }
 .hero-description { max-width: 510px; font-size: .84rem; line-height: 1.7; color: var(--muted); margin-top: 12px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 23px; }
@@ -128,6 +131,10 @@ summary::-webkit-details-marker { display: none; }
 summary > span { font-size: 1.3rem; font-weight: 400; transition: transform .2s; }
 details[open] summary > span { transform: rotate(45deg); }
 details > p { color: var(--muted); font-size: .79rem; padding-bottom: 7px; }
+.project-repository { margin-top: 12px; }
+.project-plan { margin-block: 16px; }
+.project-plan img { width: 100%; height: auto; border-radius: 2px; }
+.project-plan figcaption { margin-top: 9px; color: var(--muted); font-size: .72rem; line-height: 1.6; }
 .network-art { display: flex; flex-direction: column; justify-content: center; background: #0c1625; padding: 20px 16px; border-top: 1px solid var(--line); }
 .diagram-top { display: flex; justify-content: space-between; color: var(--muted); font-size: .54rem; }
 .network-art svg { width: 100%; height: auto; margin-block: 12px; }
@@ -176,15 +183,11 @@ details > p { color: var(--muted); font-size: .79rem; padding-bottom: 7px; }
 .contact h2 { margin-top: 20px; }
 .contact-intro { color: var(--muted); font-size: .86rem; max-width: 425px; margin-top: 20px; }
 .contact-links { align-self: end; min-width: 0; }
-.contact-pending { border-left: 2px solid var(--accent); background: var(--surface); padding: 14px 17px; font-size: .84rem; color: var(--muted); }
-.email-disclosure { margin-top: 0; }
-.email-disclosure summary { font-size: .9rem; min-height: 48px; }
-.email-actions { padding-block: 12px 4px; }
-.email-address { overflow-wrap: anywhere; font-size: 1.05rem; margin-bottom: 15px; }
-.email-actions .copy-email { margin-left: 14px; font-size: .8rem; }
+.email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 16px 0; }
+.email-actions .copy-email { font-size: .8rem; }
 .copy-status { font-size: .78rem; color: var(--muted); min-height: 1.7em; margin-top: 10px; }
-.contact-fallback { font-size: .72rem; color: var(--muted); margin-top: 14px; }
-.contact-fallback a { text-decoration: underline; text-underline-offset: 3px; }
+.application-request { margin-top: 6px; line-height: 1.5; padding-block: 8px; }
+.application-request > span[aria-hidden] { flex-shrink: 0; }
 .contact-email { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(.89rem, 3.8vw, 1.3rem); padding-block: 10px 18px; border-bottom: 1px solid var(--line); letter-spacing: -.02em; }
 .contact-email:hover { color: var(--accent); }
 .contact-tools { display: flex; flex-wrap: wrap; gap: 0 23px; font-size: .73rem; color: var(--muted); padding-top: 4px; }
@@ -201,7 +204,7 @@ details > p { color: var(--muted); font-size: .79rem; padding-bottom: 7px; }
 .footer-links a:hover { color: var(--accent); }
 .back-top { justify-content: center; width: 44px; margin-left: auto; border: 1px solid var(--line); color: var(--text); }
 
-/* Shared legal-page treatment. Content remains explicitly marked for review. */
+/* Shared legal-page treatment. */
 .legal { max-width: 800px; padding-block: 55px 80px; min-height: 65vh; }
 .legal h1 { font-size: clamp(2rem, 7vw, 3.3rem); margin-block: 20px 28px; }
 .legal h2 { font-size: 1.2rem; margin-block: 30px 12px; letter-spacing: -.02em; }

@@ -1,5 +1,7 @@
 # Website-Audit: Kontakt, Rechtstexte und Sicherheit
 
+Historischer Auditstand. Für den aktuellen Abschlusscheck einschließlich öffentlichem Lebenslauf, direktem Kontakt und erfolgreichen Live-Tests gilt [FINAL-REPORT.md](FINAL-REPORT.md).
+
 Stand: 10.10.2026. Ausgangspunkt: `e6efe0d760048627d0a3e444fd9b02dc16c4db8b`. Bestehendes Design erhalten. Kein Push, kein Deployment, keine DNS-Änderung und keine E-Mail versendet.
 
 ## A. Durchgeführte Änderungen

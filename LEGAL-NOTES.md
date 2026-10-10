@@ -2,6 +2,8 @@
 
 Stand: 10.10.2026. Interne Prüfunterlage, nicht in den Webspace übernehmen. Die vorbereiteten Rechteseiten sind keine endgültige Freigabe und ersetzen keine anwaltliche Einzelfallprüfung.
 
+Aktualisierung zum Abschlussauftrag: Ein öffentlicher Lebenslauf und ein belegter Netzwerkplan sind hinzugekommen. Die Kontaktdaten sind ohne Aufklappen und ohne JavaScript erreichbar. Technisch wurde HTTPS am bestehenden Live-Auftritt erfolgreich geprüft; deshalb wurde die Datenschutzerklärung um eine kurze SSL-/TLS-Erklärung ergänzt. Die folgenden offenen Einzelfragen bleiben relevant. `legalDetailsConfirmed` und `hostingAndEmailPrivacyConfirmed` stehen jetzt ausdrücklich auf `false`, solange diese Punkte nicht bestätigt sind; ihr früherer Wert `true` deckte diese noch offenen Punkte nicht ab.
+
 ## Tatsächlicher Umfang
 
 Persönliches Ausbildungs- und Projektportfolio mit Pflichtpraktikumssuche, zusätzlicher Darstellung der Webdesign-Selbstständigkeit und einem Link zu Fonseka-Digital. Statisches HTML/CSS/JavaScript mit lokal eingebundenen Schriften und Assets; kein Kontaktformular, Mail-Backend, Tracking, Analytics oder eingebetteter Fremddienst. Der Code nutzt keine Cookies, Local Storage oder Session Storage. Die Zwischenablage wird ausschließlich nach Betätigung der Kopierfunktion beschrieben, nicht gelesen. Die Browser- und Serverprüfung der Hauptaufgabe muss diesen Stand vor Veröffentlichung bestätigen.

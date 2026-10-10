@@ -3,6 +3,6 @@ export const siteConfig = {
   email: 'kontakt@jan-fonseka.de',
   emailVerified: true, // Confirmed by the owner after successful send/receive testing.
   githubUrl: 'https://github.com/fonsekajan93-pixel',
-  resumeUrl: '', // TODO: Add the owner-approved, public-safe PDF, e.g. assets/lebenslauf-jan-fonseka.pdf.
+  resumeUrl: 'assets/lebenslauf-jan-fonseka.pdf', // Owner-supplied public version, reviewed before inclusion.
   resumeLabel: 'Lebenslauf ansehen',
 };

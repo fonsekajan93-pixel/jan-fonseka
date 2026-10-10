@@ -4,7 +4,9 @@ Mobile-first mit HTML, CSS und Vanilla JavaScript. Keine Laufzeitbibliotheken, k
 
 ## Aktueller Freigabestand
 
-Die Anschrift und der getestete Kontaktalias `kontakt@jan-fonseka.de` sind eingetragen. Private Telefonnummer, WhatsApp und private E-Mail-Adresse wurden aus der aktuellen Website entfernt. Vor einer Veröffentlichung bleiben die technische STRATO-Prüfung, HTTPS und die ausdrückliche Veröffentlichungsfreigabe offen.
+Die Anschrift und der getestete Kontaktalias `kontakt@jan-fonseka.de` sind eingetragen. Private Telefonnummer, WhatsApp und private E-Mail-Adresse wurden aus der aktuellen Website entfernt. Vor Veröffentlichung des neuen Stands bleiben rechtliche/vertragliche Bestätigungen, die native PDF-Prüfung und die ausdrückliche Veröffentlichungsfreigabe offen.
+
+Aktueller Abschlusscheck vom 10.10.2026: HTTPS, HTTP-Weiterleitungen und die vorbereiteten Sicherheitsheader der bereits veröffentlichten Version wurden erfolgreich geprüft. Der lokale neue Stand bietet direkten E-Mail-Kontakt und den öffentlichen Lebenslauf. Maßgeblich ist [FINAL-REPORT.md](FINAL-REPORT.md); der ältere Auditbericht bleibt als historischer Stand erhalten. Rechtliche Einzelfragen, tatsächliche Hosting-/Mailverarbeitung und die ausdrückliche Freigabe des neuen Stands bleiben offen.
 
 - [Auditbericht](AUDIT-REPORT.md): Änderungen, Tests und Grenzen.
 - [STRATO-Checkliste](STRATO-CHECKLIST.md): DNS, Mail, HTTPS, Serverkonfiguration und Veröffentlichung.
@@ -49,13 +51,13 @@ Lokale Assets: `favicon.svg`, `inter-latin.woff2`, `jan-fonseka.webp`. Das Origi
 
 Der Eigentümer hat Empfang und Versand für `kontakt@jan-fonseka.de` bestätigt. Die Adresse ist im Impressum und in der Datenschutzerklärung ohne JavaScript anklickbar. Passwörter und die interne Zieladresse gehören nicht in das Projekt.
 
-Der Kontaktbereich bietet danach die per Tastatur bedienbare Aufklappfunktion „E-Mail-Adresse anzeigen“. Erst beim Öffnen werden Adresse und „E-Mail schreiben“-Link gesetzt. „E-Mail kopieren“ schreibt nur nach Klick und meldet Erfolg oder eine manuelle Alternative. In unsicheren Browserkontexten bleibt der Kopierknopf verborgen; die sichtbare Adresse bleibt manuell kopierbar.
+Der Kontaktbereich zeigt die Adresse unmittelbar und bietet „E-Mail schreiben“, „E-Mail-Adresse kopieren“ sowie „Weitere Bewerbungsunterlagen anfordern“ mit vorausgefülltem Betreff. Alle E-Mail-Links funktionieren ohne JavaScript. Kopieren schreibt nur nach Klick und meldet Erfolg oder eine manuelle Alternative. In unsicheren Browserkontexten bleibt der Kopierknopf verborgen; die Adresse bleibt manuell kopierbar.
 
-Das erschwert höchstens einfache Scraping-Muster. Öffentliche Konfiguration und gesetzlich zugängliches Impressum bleiben lesbar. Keine zuverlässige Bot-Erkennung oder Anti-Spam-Garantie.
+Die öffentliche Adresse bleibt für Bots lesbar. Spamschutz erfolgt über den Mailanbieter; die Website verspricht keine Bot-Sperre.
 
 ## Lebenslauf
 
-Noch kein PDF vorhanden, daher kein Download angeboten. Später nur eine freigegebene Datei als `assets/lebenslauf-jan-fonseka.pdf` aufnehmen. Inhalt, Metadaten und eingebettete Anhänge vorher prüfen; Zeugnisse nicht veröffentlichen. `resumeUrl` setzen und statische HTML-Links/Hinweise für Besucher ohne JavaScript aktualisieren. Der Build erlaubt keinen anderen PDF-Pfad und übernimmt keine weiteren Unterlagen automatisch.
+Die vom Eigentümer bereitgestellte öffentliche PDF `assets/lebenslauf-jan-fonseka.pdf` ist eingebunden. Beide Seiten wurden gerendert und auf private Anschrift, Telefonnummer und Geburtsdatum geprüft. Metadaten, Links und ein Content-Credentials-Anhang wurden eingesehen; keine zusätzlichen Bewerbungsunterlagen sind enthalten. Öffnen und Download haben statische HTML-Links. Der Build erlaubt nur diesen PDF-Pfad. Der Browserdownload stimmt per SHA-256 mit der Quelle überein. Der Codex-Browser zeigt den eingebauten PDF-Viewer nicht an; native Android-/iOS- und Desktop-Viewer bleiben separat zu prüfen. Die PDF-spezifischen Header erhalten eine eigene, auf diese Datei begrenzte CSP, damit die HTML-Regeln den nativen Viewer nicht blockieren.
 
 ## Uploadpaket
 
@@ -63,7 +65,7 @@ Noch kein PDF vorhanden, daher kein Download angeboten. Später nur eine freigeg
 
 Der Vorschaubuild aktualisiert ausschließlich die freigegebenen Dateien in `.preview/site/` und entfernt ein veraltetes erzeugtes `dist/`, damit alte Kontaktangaben nicht versehentlich hochgeladen werden. Der Vorschauserver liefert nur seine feste Allowlist aus; sonstige Dateien im Ordner bleiben unerreichbar. Symlinks/Junctions in Quell- und Ausgabewegen führen zum Abbruch. Andere Projektdateien bleiben erhalten.
 
-Das spätere Uploadpaket enthält elf Dateien, gegebenenfalls zusätzlich das freigegebene PDF: vier HTML-Seiten, CSS, JavaScript, öffentliche Konfiguration, `.htaccess` und drei Assets. Keine Git-Daten, privaten Unterlagen, Originalbilder, Zugangsdaten oder internen Notizen.
+Das spätere Uploadpaket enthält 13 Dateien: vier HTML-Seiten, CSS, JavaScript, öffentliche Konfiguration, `.htaccess` und fünf Assets einschließlich Lebenslauf und geprüftem Netzwerkplan. Keine Git-Daten, privaten Unterlagen, Originalbilder, Zugangsdaten oder internen Notizen. Die genaue FileZilla-Liste steht im Abschlussbericht.
 
 Die STRATO-Unterstützung muss vor produktiver Aktivierung getestet werden. Nach gesonderter Freigabe kann dafür ein getrennter, zugriffsgeschützter Testbereich genutzt werden. Eine lokale Vorschaudatei ist keine Veröffentlichungsgenehmigung. Erst nach erfolgreicher Prüfung und ausdrücklicher Freigabe den Inhalt von `dist/` per SFTP ins bestätigte Domainverzeichnis übertragen. Vorher sichern und keine fremden Websites überschreiben. Details: STRATO-Checkliste.
 

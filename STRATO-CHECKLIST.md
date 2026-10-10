@@ -1,5 +1,13 @@
 # STRATO — Prüfstand und Veröffentlichung
 
+## Aktueller Abschlusscheck vom 10.10.2026
+
+Die frühere TLS-Störung in der folgenden historischen Tabelle ist behoben: Ein lesender Check mit `node audit-live.mjs` hat 23/23 Prüfungen bestanden. HTTPS für beide Hostnamen liefert 200; HTTP leitet für beide mit 301 auf HTTPS weiter. Zertifikatsprüfung wurde nicht umgangen. CSP, nosniff, Referrer-Policy, X-Frame-Options und Permissions-Policy sind auch auf den geprüften Fehlerantworten vorhanden. Interne Dateien, Backup-Pfade und `/assets/` sind mit 403 gesperrt; ein unbekannter Pfad liefert 404. Es wurden keine Cookies in den geprüften HEAD-/Startseitenantworten gesetzt und keine HTTP-Ressourcen im Startseiten-HTML gefunden. Kein Upload wurde durchgeführt; der Check betrifft den vom Eigentümer veröffentlichten älteren Stand.
+
+Der neue Stand enthält eine eng auf die öffentliche Lebenslauf-PDF beschränkte Headerregel für den nativen PDF-Viewer. Diese Regel ist lokal geprüft, muss nach gesonderter Veröffentlichung auf STRATO nochmals geprüft werden. Ein 403 beweist keinen fehlenden Dateibestand: der Webspace sollte weiterhin nur die Allowlist enthalten. HSTS bleibt optional und ungesetzt; keine Subdomain-/Preload-Festlegung. Der neue Release bleibt bis zur rechtlichen/vertraglichen Klärung und ausdrücklichen Freigabe gesperrt. Einzelheiten und FileZilla-Liste: [FINAL-REPORT.md](FINAL-REPORT.md).
+
+## Historische Erstprüfung
+
 Stand: **10.10.2026, 00:42 Uhr Europe/Berlin** (09.10.2026, 22:42 UTC). Diese interne Checkliste gehört nicht in das öffentliche Uploadpaket. Sie enthält keine Zugangsdaten. Es wurden nur öffentliche DNS-Abfragen und einzelne HTTP-/HTTPS-HEAD-Abfragen ausgeführt. Keine DNS-Einstellung, kein Postfach und kein Live-Webspace wurde verändert; es wurde keine Nachricht verschickt.
 
 ## Belegt und noch offen

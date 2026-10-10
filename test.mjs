@@ -30,6 +30,19 @@ for (const [name,html] of Object.entries(documents)) {
   }
 }
 for (const date of ['2027-01-11','2027-02-12','2027-03-22','2027-07-27']) assert(documents['index.html'].includes(`datetime="${date}"`));
+const applicationSubject = 'Anfrage Bewerbungsunterlagen Jan Fonseka';
+const home = documents['index.html'];
+assert.match(home, /href="mailto:kontakt@jan-fonseka.de\?subject=Anfrage%20Bewerbungsunterlagen%20Jan%20Fonseka"/);
+assert.doesNotMatch(home, /data-email-disclosure|ohne JavaScript|Lebenslauf anfragen/);
+if (siteConfig.resumeUrl) {
+  const pdf = await readFile(join(root, siteConfig.resumeUrl));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', 'resume must be a real PDF');
+  for (const tag of home.matchAll(/<a\b[^>]*data-resume\b[^>]*>/g)) {
+    assert(tag[0].includes(`href="${siteConfig.resumeUrl}"`), 'resume is reachable without JavaScript');
+    assert.match(tag[0], /aria-label="Lebenslauf ansehen \(PDF\)"/);
+  }
+  assert.match(home, /download="lebenslauf-jan-fonseka.pdf"/);
+}
 if (!siteConfig.emailVerified) {
   for (const html of Object.values(documents)) assert.doesNotMatch(html,/href="mailto:/);
   assert.match(documents['index.html'],/data-contact-status/);
@@ -63,41 +76,38 @@ async function contactFixture({verified=true, clipboardFails=false, secure=true,
   const label = {textContent:'Lebenslauf'};
   const resume = {href:'#kontakt',querySelector:()=>label,setAttribute(){}};
   const note = {textContent:'pending'};
-  const contactStatus = {hidden:false};
-  const disclosure = {hidden:true,open:false,addEventListener:(event,fn)=>{events[event]=fn;},querySelector:selector=>selector==='[data-email-address]'?address:writeLink};
+  const subjectLink = {href:'impressum.html#kontakt',dataset:{emailSubject:applicationSubject}};
   const copy = {hidden:true,textContent:'E-Mail kopieren',addEventListener:(event,fn)=>{events.copy=fn;}};
   let copied = '';
   const document = {
-    querySelector: selector => ({'[data-email-disclosure]':disclosure,'[data-contact-status]':contactStatus,'.copy-email':copy,'.copy-status':status}[selector] || null),
-    querySelectorAll: selector => ({'[data-resume]':[resume],'[data-resume-note]':[note]}[selector] || []),
+    querySelector: selector => ({'.copy-email':copy,'.copy-status':status}[selector] || null),
+    querySelectorAll: selector => ({'[data-resume]':[resume],'[data-resume-note]':[note],'[data-email-address]':[address],'[data-email-write]':[writeLink],'[data-email-subject]':[subjectLink]}[selector] || []),
   };
   const source = script.replace(/^import[^\n]+\n/,'');
   runInNewContext(source,{siteConfig:{...siteConfig,email,emailVerified:verified,resumeUrl},document,window:{matchMedia:()=>({matches:false}),isSecureContext:secure},navigator:{clipboard:{writeText:async value=>{if(clipboardFails)throw new Error('denied'); copied=value;}}},Date});
-  return {events,address,writeLink,status,resume,label,note,contactStatus,disclosure,copy,getCopied:()=>copied};
+  return {events,address,writeLink,status,resume,label,note,subjectLink,copy,getCopied:()=>copied};
 }
 const pending = await contactFixture({verified:false});
-assert(pending.disclosure.hidden && pending.copy.hidden && !pending.contactStatus.hidden);
+assert(pending.copy.hidden);
 assert.equal(pending.address.textContent,'');
 assert.equal(pending.resume.href,'#kontakt');
 const ready = await contactFixture();
-assert(!ready.disclosure.hidden && !ready.copy.hidden && ready.contactStatus.hidden);
-assert.equal(ready.address.textContent,'');
-assert.equal(ready.resume.href,'impressum.html#kontakt');
-ready.disclosure.open = true;
-ready.events.toggle();
+assert(!ready.copy.hidden);
+assert.equal(ready.resume.href,`mailto:${siteConfig.email}?subject=${encodeURIComponent('Anfrage Lebenslauf Jan Fonseka')}`);
 assert.equal(ready.address.textContent,siteConfig.email);
 assert.equal(ready.writeLink.href,`mailto:${siteConfig.email}`);
+assert.equal(new URL(ready.subjectLink.href).searchParams.get('subject'),applicationSubject);
 await ready.events.copy();
 assert.equal(ready.getCopied(),siteConfig.email);
 assert.match(ready.status.textContent,/kopiert/);
 const denied = await contactFixture({clipboardFails:true});
 await denied.events.copy();
-assert.match(denied.status.textContent,/markiere und kopiere/);
+assert.match(denied.status.textContent,/markieren und kopieren/);
 assert((await contactFixture({secure:false})).copy.hidden);
-assert((await contactFixture({email:'bad\r\nBcc:injected@example.test'})).disclosure.hidden);
-assert.equal((await contactFixture({resumeUrl:'javascript:alert(1)'})).resume.href,'impressum.html#kontakt');
+assert((await contactFixture({email:'bad\r\nBcc:injected@example.test'})).copy.hidden);
+assert.equal((await contactFixture({resumeUrl:'javascript:alert(1)'})).resume.href,`mailto:${siteConfig.email}?subject=${encodeURIComponent('Anfrage Lebenslauf Jan Fonseka')}`);
 assert.equal((await contactFixture({resumeUrl:'assets/lebenslauf-jan-fonseka.pdf'})).resume.href,'assets/lebenslauf-jan-fonseka.pdf');
-console.log('PASS: pending/verified email, interaction-only display, clipboard success/failure, insecure context, invalid values, resume states');
+console.log('PASS: direct email, encoded application subject, clipboard success/failure, insecure context, invalid values, resume states');
 
 const color = name => styles.match(new RegExp(`--${name}: (#[a-f0-9]{6})`,'i'))[1];
 const luminance = hex => hex.slice(1).match(/../g).map(part=>parseInt(part,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
@@ -114,15 +124,23 @@ if (process.argv[2]) {
   const origin = new URL(process.argv[2]);
   assert(origin.protocol==='http:' && origin.hostname==='127.0.0.1','HTTP tests only target the local preview');
   const expectedHeaders=['content-security-policy','x-content-type-options','referrer-policy','x-frame-options','permissions-policy'];
-  const files = [...pages,'styles.css','script.js','site.config.js','assets/favicon.svg','assets/inter-latin.woff2','assets/jan-fonseka.webp'];
+  const files = [...pages,'styles.css','script.js','site.config.js','assets/favicon.svg','assets/inter-latin.woff2','assets/jan-fonseka.webp','assets/cisco-netzwerkplan.png',...(siteConfig.resumeUrl?[siteConfig.resumeUrl]:[])];
   for (const file of files) {
     const response=await fetch(new URL(file,origin));
     assert.equal(response.status,200,file);
     for(const header of expectedHeaders) assert(response.headers.get(header),`${file}: missing ${header}`);
     assert.equal(response.headers.get('set-cookie'),null,`${file}: unexpected cookie`);
-    assert((await response.arrayBuffer()).byteLength>0,`${file}: empty`);
+    const body = new Uint8Array(await response.arrayBuffer());
+    assert(body.byteLength>0,`${file}: empty`);
+    if(file.endsWith('.pdf')) {
+      assert.match(response.headers.get('content-type'),/^application\/pdf/);
+      assert.equal(Buffer.from(body.subarray(0,5)).toString(),'%PDF-');
+      assert.equal(response.headers.get('content-disposition'),'inline');
+      assert.doesNotMatch(response.headers.get('content-security-policy'),/object-src 'none'|script-src 'none'/);
+      assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+    } else assert.match(response.headers.get('content-security-policy'),/object-src 'none'/);
   }
-  for (const file of ['missing/path','.git/config','.env','README.md','AGENTS.md','release.config.mjs','build.mjs','preview.mjs','test.mjs','.htaccess','assets/','assets/jan-fonseka.jpg','assets/lebenslauf-jan-fonseka.pdf']) {
+  for (const file of ['missing/path','.git/config','.env','README.md','AGENTS.md','release.config.mjs','build.mjs','preview.mjs','test.mjs','.htaccess','assets/','assets/jan-fonseka.jpg',...(!siteConfig.resumeUrl?['assets/lebenslauf-jan-fonseka.pdf']:[])]) {
     const response=await fetch(new URL(file,origin));
     assert.equal(response.status,404,file);
     assert.match(await response.text(),/Seite nicht gefunden/);

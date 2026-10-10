@@ -26,7 +26,14 @@ Header always set Referrer-Policy "no-referrer"
 Header always set X-Frame-Options "DENY"
 Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), clipboard-read=(), clipboard-write=(self), display-capture=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
 
-# HTTPS redirection is deliberately not enabled here yet.
-# First validate the certificate for jan-fonseka.de and any used www hostname.
-# Then enable STRATO's permanent "SSL erzwingen" redirect and test it.
+# The reviewed PDF opens as a top-level document in the browser's own viewer.
+# Applying the HTML object/script restrictions to PDF responses breaks Chromium's viewer.
+# Keep clickjacking/base/form protection; only this exact public PDF gets its own policy.
+<Files "lebenslauf-jan-fonseka.pdf">
+  Header always set Content-Security-Policy "base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+  Header always set Content-Disposition "inline"
+</Files>
+
+# STRATO's permanent HTTPS redirect is active (read-only live check: 10 October 2026).
+# Keep redirection managed by the host instead of adding a competing rewrite here.
 # HSTS is deliberately absent. Do not add includeSubDomains or preload without a separate review.
