@@ -90,6 +90,8 @@ Ignorieren: `.git`, `.gitignore`, `.preview`, `.openai`, alle Markdown-Dateien, 
 
 ## H. Offene Punkte und Release
 
+Aktuell nach weiterer Betreiberbestätigung vom 10.10.2026: Die regelmäßige Prüfung und Löschung erledigter Anfragen einschließlich lokaler Archivkopien ist bestätigt und im Datenschutz ergänzt. `hostingAndEmailPrivacyConfirmed` steht deshalb auf `true`. Die unbelegte öffentliche Behauptung über nicht heruntergeladene Serverlogs ist entfernt. Einziger verbleibender Release-Flag-Blocker ist `legalDetailsConfirmed` wegen der zusätzlichen Kontaktweg-/DDG-Frage. Es wurden keine E-Mails oder Archivdateien gelöscht; die Website dokumentiert die vom Betreiber bestätigte Vorgehensweise. Die folgenden Freigabeabsätze dokumentieren den davorliegenden Prüfstand.
+
 Der Vorschaubuild enthält exakt 13 öffentliche Dateien und ist nutzbar. Der tatsächliche Release-Befehl wurde ebenfalls ausgeführt und stoppt wie vorgesehen. `dist/` wurde nicht erstellt.
 
 Freigabeaktualisierung vom 10.10.2026: Der Eigentümer hat den vorgelegten Stand mit „von mir aus freigegeben“ ausdrücklich genehmigt. `ownerApprovedPublication`, `httpsAndRedirectVerified` und `stratoHeadersAndAccessVerified` stehen nun auf `true`; die technischen Werte beruhen auf den dokumentierten tatsächlichen Live-Prüfungen unter F. Die neue PDF-Headerregel bleibt nach einem Upload am Zielhost zu prüfen. `legalDetailsConfirmed` und `hostingAndEmailPrivacyConfirmed` bleiben `false`, weil die konkreten Angaben unter E noch nicht bestätigt wurden. Die Veröffentlichungsfreigabe ersetzt keine Tatsachenbestätigung dieser Betreiberangaben. Kein Upload oder Push wurde durchgeführt.

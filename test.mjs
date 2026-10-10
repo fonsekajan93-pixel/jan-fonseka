@@ -36,6 +36,9 @@ assert.doesNotMatch(documents['impressum.html'], /Umsatzsteuer[^<]*DE463760275/)
 assert.match(documents['datenschutz.html'], /Zielpostfach werden bei STRATO geführt/);
 assert.match(documents['datenschutz.html'], /auf meinem Rechner archiviert/);
 assert.match(documents['datenschutz.html'], /lokalen Archivkopien/);
+assert.match(documents['datenschutz.html'], /Ich prüfe erledigte Anfragen regelmäßig/);
+assert.match(documents['datenschutz.html'], /Dabei lösche ich auch die entsprechenden lokalen Archivkopien/);
+assert.doesNotMatch(documents['datenschutz.html'], /Ich lade diese Protokolle nicht zur dauerhaften Speicherung herunter/);
 assert.doesNotMatch(documents['datenschutz.html'], /Nachrichten lösche ich, sobald die Anfrage/);
 const home = documents['index.html'];
 assert.match(home, /href="mailto:kontakt@jan-fonseka.de\?subject=Anfrage%20Bewerbungsunterlagen%20Jan%20Fonseka"/);
