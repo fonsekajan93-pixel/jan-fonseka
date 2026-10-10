@@ -31,6 +31,12 @@ for (const [name,html] of Object.entries(documents)) {
 }
 for (const date of ['2027-01-11','2027-02-12','2027-03-22','2027-07-27']) assert(documents['index.html'].includes(`datetime="${date}"`));
 const applicationSubject = 'Anfrage Bewerbungsunterlagen Jan Fonseka';
+assert.match(documents['impressum.html'], /Wirtschafts-Identifikationsnummer gemäß § 139c AO: DE463760275/);
+assert.doesNotMatch(documents['impressum.html'], /Umsatzsteuer[^<]*DE463760275/);
+assert.match(documents['datenschutz.html'], /Zielpostfach werden bei STRATO geführt/);
+assert.match(documents['datenschutz.html'], /auf meinem Rechner archiviert/);
+assert.match(documents['datenschutz.html'], /lokalen Archivkopien/);
+assert.doesNotMatch(documents['datenschutz.html'], /Nachrichten lösche ich, sobald die Anfrage/);
 const home = documents['index.html'];
 assert.match(home, /href="mailto:kontakt@jan-fonseka.de\?subject=Anfrage%20Bewerbungsunterlagen%20Jan%20Fonseka"/);
 assert.doesNotMatch(home, /data-email-disclosure|ohne JavaScript|Lebenslauf anfragen/);

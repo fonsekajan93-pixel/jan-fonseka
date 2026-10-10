@@ -6,6 +6,14 @@ Aktualisierung zum Abschlussauftrag: Ein öffentlicher Lebenslauf und ein belegt
 
 ## Tatsächlicher Umfang
 
+### Betreiberbestätigungen vom 10.10.2026
+
+- Veröffentlichungsfreigabe für den geprüften Stand liegt vor.
+- Der Betreiber bestätigt das Zielpostfach des Kontaktalias bei STRATO sowie eine vorhandene Auftragsverarbeitungsvereinbarung. Zugang zum Vertrag wurde nicht eingesehen.
+- Er benennt `DE463760275` ausdrücklich als Wirtschaftsnummer. Sie wird genau als Wirtschafts-Identifikationsnummer im Impressum angegeben, nicht zusätzlich als ungeprüfte USt-IdNr. Ein Unterscheidungsmerkmal wurde nicht mitgeteilt und nicht erfunden. Die amtliche [WIdV](https://ao.bundesfinanzministerium.de/ao/2025/Abgabenordnung/Vierter-Teil/Erster-Abschnitt/Dritter-Unterabschnitt/Paragraf-139e/WIdV.html) unterscheidet den Nummernstamm und das ergänzende Tätigkeitsmerkmal; der [BMF-Monatsbericht](https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2024/11/Inhalte/Kapitel-3-Analysen/3-2-wirtschafts-identifikationsnummer-startet.html) erklärt, dass eine W-IdNr. die USt-IdNr. nicht ersetzt. Die Zuteilung wurde nicht durch eine amtliche Einzelabfrage verifiziert.
+- Nachrichten werden auch auf dem Rechner archiviert. Die bisherige Zusage einer Löschung direkt nach Erledigung ist deshalb entfernt. Die Datenschutzerklärung beschreibt die bestätigten Speicherorte und die maßgeblichen Speicherkriterien; eine feste Frist oder tatsächlich umgesetzte Löschroutine wird nicht behauptet. Das konkrete Verfahren einschließlich Archivkopien bleibt vor Release festzulegen.
+- Weitere schnelle Kontaktmöglichkeit und tatsächlicher Umgang mit eigenen Serverlog-Downloads bleiben offen. Die folgenden ursprünglichen Prüfnotizen sind durch diese Bestätigungen insoweit ergänzt.
+
 Persönliches Ausbildungs- und Projektportfolio mit Pflichtpraktikumssuche, zusätzlicher Darstellung der Webdesign-Selbstständigkeit und einem Link zu Fonseka-Digital. Statisches HTML/CSS/JavaScript mit lokal eingebundenen Schriften und Assets; kein Kontaktformular, Mail-Backend, Tracking, Analytics oder eingebetteter Fremddienst. Der Code nutzt keine Cookies, Local Storage oder Session Storage. Die Zwischenablage wird ausschließlich nach Betätigung der Kopierfunktion beschrieben, nicht gelesen. Die Browser- und Serverprüfung der Hauptaufgabe muss diesen Stand vor Veröffentlichung bestätigen.
 
 Die öffentliche Kontaktadresse ist `kontakt@jan-fonseka.de`. Der Betreiber hat Einrichtung und Funktion des Alias bestätigt. Die interne Zieladresse ist nicht Bestandteil der Veröffentlichung. Die öffentliche Adresse ist im Impressum und in der Datenschutzerklärung auch ohne JavaScript lesbar und anklickbar.

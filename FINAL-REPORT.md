@@ -43,6 +43,8 @@ Projekt 1 beruht auf [dem öffentlichen Cisco-Teamprojekt](https://github.com/fo
 
 ## E. Rechtliches
 
+Nachtrag vom 10.10.2026: Der Betreiber hat `DE463760275` als Wirtschaftsnummer mitgeteilt; sie ist entsprechend als Wirtschafts-Identifikationsnummer im Impressum ergänzt, ohne eine zusätzliche USt-IdNr.-Zuteilung oder ein nicht genanntes Unterscheidungsmerkmal zu behaupten. Zielpostfach bei STRATO und vorhandene AVV sind vom Betreiber bestätigt. E-Mail-Archivierung auch auf dem eigenen Rechner ist nun in der Datenschutzerklärung berücksichtigt; die zuvor nicht bestätigte Zusage einer sofortigen Löschung nach Erledigung wurde entfernt. Eine tatsächliche Löschroutine für Postfach und Archivkopien bleibt zu vereinbaren. Die folgenden Prüfpunkte sind der ursprüngliche Auditstand; die genannten Bestätigungen beantworten den Nummern- und Zielpostfach-/AVV-Teil, nicht die zusätzlichen Kontakt- und Löschfragen.
+
 Name, bestätigte ladungsfähige Anschrift und E-Mail sind unverändert im Impressum; Links aus allen vier Seiten vorhanden. Kein privater Steuerwert ergänzt und keine Rechtssicherheit behauptet.
 
 Vor Freigabe bleiben konkrete Betreiberfragen offen:
